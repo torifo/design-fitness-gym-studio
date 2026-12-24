@@ -3,23 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ATELIER FIT — Work. Train. Repeat. ／ コワーキングに、ジムが内蔵されている。</title>
-  <meta name="description" content="ATELIER FIT は、コワーキングにジムが内蔵された会員制のフレキシブル拠点。働く・鍛える・休むを 1 フロアで往復する、東京の旗艦スタジオ。" />
+  <title>ATELIER FIT — Work. Train. Repeat.｜コワーキングに、ジムが内蔵されている。</title>
+  <meta name="description" content="ATELIER FITは、コワーキングにジムが内蔵された会員制のフレキシブル拠点。働く・鍛える・休むを1フロアで往復する、東京の旗艦スタジオ。" />
   <meta name="theme-color" content="#f4efe6" />
+  <link rel="canonical" href="https://design.fitness-gym-studio.riumu.net/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4efe6'/%3E%3Cpath d='M16 4.5 27.5 16 16 27.5 4.5 16z' fill='%23c4533a'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ATELIER FIT — Work. Train. Repeat." />
+  <meta property="og:description" content="コワーキングに、ジムが内蔵されている。働く・鍛える・休むを1フロアで往復する、東京の旗艦スタジオ。" />
+  <meta property="og:url" content="https://design.fitness-gym-studio.riumu.net/" />
+  <meta property="og:image" content="https://design.fitness-gym-studio.riumu.net/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="見出し「Work. Train. Repeat.」と、白木の長机に観葉植物の並ぶワークスペース" />
+  <meta name="twitter:card" content="summary_large_image" />
 
+  <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500&display=swap"></noscript>
 
   <style>
     /* ── Reset ────────────────────────────────────────────── */
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    :where(html,body){line-break:strict;word-break:normal;overflow-wrap:break-word;hanging-punctuation:allow-end}
-    :where(h1,h2,h3,h4,p,li,dt,dd,a,span,small,strong,em){line-break:strict;word-break:auto-phrase;overflow-wrap:break-word}
-    :where(h1,h2,h3,h4,[class*=title]){text-wrap:balance}
-    :where(p,li,dd){text-wrap:pretty}
-    img{display:block;max-width:100%;height:auto;object-fit:cover}
+    img,svg{display:block}
     a{color:inherit;text-decoration:none}
+    ul,ol{list-style:none}
     button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 
     /* ── Tokens ───────────────────────────────────────────── */
@@ -29,1328 +39,780 @@
       --surface:   #ffffff;
       --ink:       #1a1a1a;
       --ink-2:     #5a5650;
-      --muted:     #8a857c;
+      --muted:     #69645b;  /* 添え書きの文字。明るい地のどれに置いても 4.5:1 以上 */
       --line:      #d8d2c4;
       --concrete:  #c8c2b6;
       --wood:      #8b6a48;
-      --moss:      #4f6b4a;
-      --moss-2:    #6a8463;
-      --accent:    #c4533a;
-      --accent-d:  #a8442e;
-      --sand:      #d9c8a7;
+      --sand:      #d9c8a7;  /* Work */
+      --moss:      #4f6b4a;  /* Train */
+      --moss-lt:   #6a8463;  /* 墨の地の大きな見出しだけ */
+      --accent:    #c4533a;  /* Recover・主ボタン・店の印。塗りと印だけに使う */
+      --accent-ink:#a8442e;  /* 明るい地に置く素焼き色の文字、主ボタンに触れたときの塗り */
+      --accent-lt: #d9654b;  /* 墨の地に置く素焼き色の文字 */
 
       --font-en:   'Inter Tight','Inter',system-ui,sans-serif;
-      --font-en-body:'Inter','Inter Tight',system-ui,sans-serif;
-      --font-jp:   'Noto Sans JP','Inter',sans-serif;
-      --font-mono: 'JetBrains Mono',ui-monospace,monospace;
+      --font-body: 'Inter','Noto Sans JP',system-ui,sans-serif;
+      --font-jp:   'Noto Sans JP',system-ui,sans-serif;
+      --font-mono: 'JetBrains Mono',ui-monospace,'Noto Sans JP',monospace;
 
       --max-w:     1240px;
       --gutter:    clamp(20px,4vw,56px);
+      --head:      64px;   /* 頭の帯の高さ */
+      --sec:       72px;   /* 節の上下 */
       --radius:    2px;
-      --radius-lg: 14px;
+      --radius-lg: 14px;   /* 写真だけ */
 
-      --fs-hero:   clamp(44px,7vw,96px);
-      --fs-h2:     clamp(28px,3.4vw,44px);
-      --fs-h3:     20px;
-      --fs-body:   16px;
-      --fs-small:  13px;
-      --lh-tight:  1.05;
-      --lh-body:   1.7;
+      --fs-hero:   clamp(52px,4.2vw + 36px,96px);
+      --fs-h2:     clamp(32px,2vw + 24px,44px);
+      --fs-lead:   15px;
+      --fs-sub:    15px;
+      --fs-cap:    12px;   /* これより小さい文字は置かない */
 
-      --ease:      cubic-bezier(0.2,0.7,0.2,1);
+      --ease:      cubic-bezier(.2,.7,.2,1);
       --dur:       280ms;
     }
+    @media (min-width:960px){:root{--head:72px}}
+    @media (min-width:1025px){:root{--sec:120px;--fs-lead:16px}}
 
-    html{scroll-behavior:smooth;background:var(--bg)}
-    body{
+    html{
       background:var(--bg);
+      scroll-behavior:smooth;
+      scroll-padding-top:calc(var(--head) + 8px);
+      -webkit-text-size-adjust:100%;
+      -webkit-tap-highlight-color:transparent;
+    }
+    body{
+      background-color:var(--bg);
       color:var(--ink);
-      font-family:var(--font-en-body),var(--font-jp);
-      font-weight:400;
-      font-size:var(--fs-body);
-      line-height:var(--lh-body);
+      font-family:var(--font-body);
+      font-size:16px;
+      line-height:1.7;
       letter-spacing:.005em;
+      line-break:strict;
+      word-break:normal;
+      overflow-wrap:break-word;
+      hanging-punctuation:allow-end;
+      text-autospace:normal;
       -webkit-font-smoothing:antialiased;
       -moz-osx-font-smoothing:grayscale;
       /* 微細ノイズ */
       background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0.06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-      background-repeat:repeat;
       background-size:160px 160px;
     }
+    :where(h1,h2,h3){text-wrap:balance}
+    /* 和文は、文節の切れ目に置いた <wbr> と句読点の後でだけ折れる */
+    :where(p,li,dd,small){font-family:var(--font-jp);word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
 
-    /* ── Focus ─────────────────────────────────────────── */
-    :focus-visible{
-      outline:2px solid var(--accent);
-      outline-offset:3px;
-      border-radius:var(--radius);
-    }
-
-    /* ── Reduced motion ────────────────────────────────── */
-    @media (prefers-reduced-motion: reduce){
-      *,*::before,*::after{
-        animation-duration:0.001ms !important;
-        animation-iteration-count:1 !important;
-        transition-duration:0.001ms !important;
-        scroll-behavior:auto !important;
-      }
-    }
+    :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
     /* ── Utility ───────────────────────────────────────── */
-    .wrap{
-      max-width:var(--max-w);
-      margin:0 auto;
-      padding:0 var(--gutter);
-    }
-    .eyebrow{
-      font-family:var(--font-mono);
-      font-size:11px;
-      letter-spacing:.22em;
-      color:var(--ink-2);
-      text-transform:uppercase;
-      font-weight:500;
-      display:inline-flex;
-      align-items:center;
-      gap:.7em;
-    }
-    .eyebrow::before{
-      content:"";
-      display:inline-block;
-      width:24px;height:1px;
-      background:var(--ink-2);
-    }
+    .wrap{max-width:var(--max-w);margin-inline:auto;padding-inline:var(--gutter)}
+    .block{padding-block:var(--sec)}
     .nowrap{white-space:nowrap}
-    .tabnum{font-variant-numeric:tabular-nums;font-family:var(--font-mono)}
+    .ph{display:inline-block}  /* 途中で折りたくない語のまとまり */
+    .mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+    .cap{
+      font-family:var(--font-mono);
+      font-size:var(--fs-cap);
+      line-height:1.6;
+      letter-spacing:.14em;
+      color:var(--muted);
+      text-transform:uppercase;
+    }
+    .eyebrow{display:flex;align-items:center;gap:.7em;font-weight:500;color:var(--ink-2)}
+    .eyebrow::before{content:"";flex:none;width:24px;height:1px;background:currentColor}
+    .skip{
+      position:fixed;z-index:90;top:8px;left:var(--gutter);
+      display:flex;align-items:center;height:48px;padding-inline:20px;
+      background:var(--ink);color:var(--bg);font-size:14px;
+      translate:0 -200%;
+      transition:translate .2s var(--ease);
+    }
+    .skip:focus{translate:0 0}
+
+    /* ── Button：標準 16px/56px、小 14px/48px の 2 つだけ ── */
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:.7em;
+      height:56px;padding-inline:28px;
+      border:1px solid var(--ink);border-radius:var(--radius);
+      color:var(--ink);
+      font-family:var(--font-en);font-size:16px;font-weight:600;line-height:1;
+      letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;
+      transition:background-color .2s,border-color .2s,color .2s,scale .1s;
+    }
+    .btn.s{height:48px;padding-inline:18px;font-size:14px}
+    .btn:active{scale:.97}
+    .btn.fill{background-color:var(--accent);border-color:var(--accent);color:#fff}
+    .btn.go::after{content:"→";content:"→" / "";font-family:var(--font-mono);font-weight:400;letter-spacing:0;transition:translate var(--dur) var(--ease)}
+    .btns{display:grid;gap:12px}
+    @media (min-width:480px){.btns{display:flex;flex-wrap:wrap;gap:16px}}
 
     /* ── Header ────────────────────────────────────────── */
     .mast{
-      position:fixed;
-      top:0;left:0;right:0;
-      z-index:80;
-      padding:18px var(--gutter);
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:24px;
-      background:transparent;
+      position:fixed;inset:0 0 auto;z-index:80;
       border-bottom:1px solid transparent;
-      transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease),padding var(--dur) var(--ease);
+      transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease);
     }
-    .mast.scrolled{
-      background:rgba(244,239,230,.92);
-      backdrop-filter:blur(12px);
-      -webkit-backdrop-filter:blur(12px);
-      border-bottom:1px solid var(--line);
-      padding:12px var(--gutter);
+    .mast.scrolled,.mast:has(:popover-open){background-color:rgba(244,239,230,.95);border-color:var(--line);backdrop-filter:blur(12px)}
+    .mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:var(--head)}
+    .brand{
+      display:flex;align-items:center;gap:.8em;min-height:48px;
+      font-family:var(--font-en);font-weight:600;font-size:15px;letter-spacing:.22em;white-space:nowrap;
     }
-    .mast .brand{
-      font-family:var(--font-en);
-      font-weight:600;
-      font-size:15px;
-      letter-spacing:.22em;
-      color:var(--ink);
-      white-space:nowrap;
-      display:flex;
-      align-items:center;
-      gap:.7em;
+    .brand::before{content:"";width:14px;height:14px;margin-left:3px;background:var(--accent);rotate:45deg;transition:rotate .35s var(--ease)}
+    .menu-btn path{fill:none;stroke:currentColor;stroke-width:1.6;transform-box:fill-box;transform-origin:center;transition:translate .2s var(--ease),rotate .2s var(--ease)}
+    .menu-btn:has(+ :popover-open) path:first-child{translate:0 3px;rotate:45deg}
+    .menu-btn:has(+ :popover-open) path:last-child{translate:0 -3px;rotate:-45deg}
+
+    /* 狭い画面：平面図の区割りのまま開く */
+    @media (max-width:959.98px){
+      #site-menu{
+        position:fixed;inset:calc(var(--head) + 6px) var(--gutter) auto auto;
+        width:min(420px,100vw - 2*var(--gutter));max-height:calc(100dvh - var(--head) - 14px);overflow:auto;overscroll-behavior:contain;
+        margin:0;padding:7px;border:1px solid var(--ink);background:var(--surface);color:var(--ink);
+        grid-template-columns:1fr 1fr;gap:7px;
+        opacity:0;translate:0 -10px;
+        transition:opacity .28s,translate .28s cubic-bezier(.16,1,.3,1),display .28s allow-discrete,overlay .28s allow-discrete;
+      }
+      #site-menu:popover-open{display:grid;opacity:1;translate:0 0}
+      @starting-style{#site-menu:popover-open{opacity:0;translate:0 -10px}}
+      #site-menu li{display:grid}
+      #site-menu li:nth-child(2){grid-row:span 2}
+      #site-menu li:last-child{grid-column:1/-1}
+      #site-menu a:not(.btn){
+        display:flex;flex-direction:column;justify-content:flex-end;gap:2px;min-height:76px;padding:12px 14px;
+        border:1px solid var(--ink);background-color:var(--bg);
+        font:500 19px/1.2 var(--font-en);
+        transition:background-color .2s,color .2s,scale .1s;
+      }
+      #site-menu small{font-size:13px}
+      #site-menu li:nth-child(1) a{background-color:var(--sand)}
+      #site-menu li:nth-child(2) a{background-color:var(--moss);color:var(--bg)}
+      #site-menu li:nth-child(3) a{background-color:var(--bg-2)}
+      #site-menu a:active{scale:.97}
+      #site-menu a:focus-visible{outline-color:currentColor;outline-offset:-6px}
+      #site-menu .btn{height:56px;font-size:16px;background-color:var(--accent);color:#fff}
     }
-    .mast .brand .mark{
-      display:inline-block;
-      width:14px;height:14px;
-      background:var(--accent);
-      transform:rotate(45deg);
-    }
-    .mast nav ul{
-      list-style:none;
-      display:flex;
-      gap:clamp(16px,2.6vw,36px);
-    }
-    .mast nav a{
-      font-family:var(--font-en);
-      font-size:12px;
-      letter-spacing:.2em;
-      text-transform:uppercase;
-      font-weight:500;
-      color:var(--ink-2);
-      transition:color var(--dur) var(--ease);
-      padding:6px 2px;
-    }
-    .mast nav a:hover{color:var(--ink)}
-    .mast .cta{
-      font-family:var(--font-en);
-      font-size:12px;
-      letter-spacing:.2em;
-      text-transform:uppercase;
-      font-weight:600;
-      color:var(--surface);
-      background:var(--ink);
-      padding:11px 18px;
-      border:1px solid var(--ink);
-      white-space:nowrap;
-      transition:background var(--dur) var(--ease),color var(--dur) var(--ease);
-    }
-    .mast .cta:hover{background:var(--accent);border-color:var(--accent)}
-    @media (max-width: 860px){
-      .mast nav{display:none}
+    /* 広い画面：同じ一覧を帯に並べる */
+    @media (min-width:960px){
+      .menu-btn{display:none}
+      .site-nav{flex:1}
+      #site-menu{
+        position:static;display:flex;align-items:center;gap:clamp(18px,2.6vw,36px);
+        width:auto;height:auto;margin:0;padding:0;border:0;background:none;color:inherit;overflow:visible;
+      }
+      #site-menu li:is(:first-child,:last-child){margin-left:auto}
+      #site-menu small{display:none}
+      #site-menu a:not(.btn){
+        display:flex;align-items:center;height:48px;
+        font:500 13px/1 var(--font-en);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);
+        background:linear-gradient(currentColor,currentColor) 0 calc(50% + 12px)/0 1px no-repeat;
+        transition:color .2s,background-size var(--dur) var(--ease);
+      }
     }
 
     /* ── Hero ──────────────────────────────────────────── */
-    .hero{
-      padding:140px var(--gutter) clamp(48px,6vw,96px);
-      max-width:var(--max-w);
-      margin:0 auto;
-      display:grid;
-      grid-template-columns:1.15fr .85fr;
-      gap:clamp(28px,4vw,64px);
-      align-items:end;
-    }
-    @media (max-width:1024px){
-      .hero{grid-template-columns:1fr;padding-top:120px}
-    }
-    .hero .meta{
-      margin-bottom:28px;
-      display:flex;
-      gap:18px;
-      flex-wrap:wrap;
-      align-items:center;
-    }
+    .hero{display:grid;gap:36px;padding-block:calc(var(--head) + 24px) var(--sec)}
+    .meta{display:flex;flex-wrap:wrap;gap:2px 20px}
     .hero h1{
-      font-family:var(--font-en);
-      font-weight:300;
-      font-size:var(--fs-hero);
-      line-height:.98;
-      letter-spacing:-.02em;
-      color:var(--ink);
+      margin-top:20px;
+      font-family:var(--font-en);font-weight:400;font-size:var(--fs-hero);line-height:.98;letter-spacing:-.02em;
     }
-    .hero h1 .l{display:block}
-    .hero h1 .l .dot{
-      display:inline-block;
-      width:.18em;height:.18em;
-      background:var(--accent);
-      vertical-align:.18em;
-      margin:0 .08em 0 -.02em;
-    }
-    .hero h1 em{
-      font-style:normal;
-      font-weight:600;
-      color:var(--moss);
-    }
-    .hero .sub{
-      margin-top:28px;
-      max-width:38em;
-      color:var(--ink-2);
-      font-family:var(--font-jp);
-      font-weight:400;
-      font-size:15px;
-      line-height:1.85;
-    }
+    .hero h1 span{display:block}
+    .hero h1 .stop::after{content:"";display:inline-block;width:.17em;height:.17em;margin-left:.05em;background:var(--accent)}
+    .hero h1 em{font-style:normal;font-weight:600;color:var(--moss)}
+    .hero .sub{margin-block:24px 28px;max-width:38em;color:var(--ink-2);font-size:var(--fs-lead);line-height:1.8}
     .hero .sub strong{font-weight:500;color:var(--ink)}
-    .hero-cta{
-      margin-top:36px;
-      display:flex;
-      gap:16px;
-      flex-wrap:wrap;
-      align-items:center;
-    }
-    .btn-primary{
-      font-family:var(--font-en);
-      font-size:13px;
-      letter-spacing:.22em;
-      text-transform:uppercase;
-      font-weight:600;
-      color:var(--surface);
-      background:var(--accent);
-      padding:18px 30px;
-      border:1px solid var(--accent);
-      transition:background var(--dur) var(--ease),transform var(--dur) var(--ease);
-      white-space:nowrap;
-      display:inline-flex;
-      align-items:center;
-      gap:.8em;
-    }
-    .btn-primary:hover{background:var(--accent-d);border-color:var(--accent-d)}
-    .btn-primary::after{
-      content:"→";
-      font-family:var(--font-mono);
-      font-weight:400;
-      letter-spacing:0;
-      transition:transform var(--dur) var(--ease);
-    }
-    .btn-primary:hover::after{transform:translateX(4px)}
-    .btn-ghost{
-      font-family:var(--font-en);
-      font-size:13px;
-      letter-spacing:.22em;
-      text-transform:uppercase;
-      font-weight:500;
-      color:var(--ink);
-      padding:18px 4px;
-      border-bottom:1px solid var(--ink);
-      white-space:nowrap;
-    }
-    .btn-ghost:hover{color:var(--accent);border-color:var(--accent)}
-
-    .hero-photo{
-      position:relative;
-      aspect-ratio:3/4;
-      overflow:hidden;
-      border-radius:var(--radius-lg);
-      background:var(--concrete);
-    }
-    .hero-photo img{
-      width:100%;height:100%;object-fit:cover;
-      filter:saturate(.85) contrast(1.02);
-    }
-    .hero-photo .badge{
-      position:absolute;
-      top:18px;left:18px;
-      padding:8px 12px;
-      background:rgba(244,239,230,.9);
-      backdrop-filter:blur(6px);
-      font-family:var(--font-mono);
-      font-size:10px;
-      letter-spacing:.2em;
-      color:var(--ink);
-      text-transform:uppercase;
-    }
-    .hero-photo .badge .dot{
-      display:inline-block;width:6px;height:6px;border-radius:50%;
-      background:var(--moss);margin-right:6px;vertical-align:1px;
+    .hero-photo{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:var(--radius-lg);background:var(--concrete)}
+    .hero-photo img,.fac-img img{width:100%;height:100%;object-fit:cover;filter:sepia(.16) saturate(.85)}
+    .badge{position:absolute;top:16px;left:16px;padding:6px 12px;background:var(--bg);color:var(--ink);letter-spacing:.1em}
+    .badge::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--moss);vertical-align:1px}
+    @media (min-width:1025px){
+      .hero{grid-template-columns:1.15fr .85fr;gap:64px;align-items:end;padding-block:calc(var(--head) + 48px) 80px}
+      .hero h1{margin-top:28px;font-weight:300}
+      .hero .sub{margin-block:28px 36px}
+      .hero-photo{aspect-ratio:3/4}
     }
 
     /* ── Benefits ──────────────────────────────────────── */
-    .benefits{
-      border-top:1px solid var(--line);
-      border-bottom:1px solid var(--line);
-      background:var(--bg-2);
-    }
-    .benefits-grid{
-      max-width:var(--max-w);
-      margin:0 auto;
-      padding:0 var(--gutter);
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-    }
-    @media (max-width:780px){
-      .benefits-grid{grid-template-columns:1fr}
-    }
-    .benefit{
-      padding:36px 32px;
-      display:flex;
-      flex-direction:column;
-      gap:10px;
-      border-right:1px solid var(--line);
-    }
-    .benefits-grid .benefit:last-child{border-right:none}
-    @media (max-width:780px){
-      .benefit{border-right:none;border-bottom:1px solid var(--line)}
-      .benefits-grid .benefit:last-child{border-bottom:none}
-    }
-    .benefit .ic{
-      width:34px;height:34px;
-      display:flex;align-items:center;justify-content:center;
-      color:var(--moss);
-      margin-bottom:6px;
-    }
-    .benefit h3{
-      font-family:var(--font-en);
-      font-weight:500;
-      font-size:22px;
-      letter-spacing:-.01em;
-      color:var(--ink);
-      white-space:nowrap;
-    }
-    .benefit p{
-      font-family:var(--font-jp);
-      font-size:13px;
-      color:var(--ink-2);
-      line-height:1.7;
+    .benefits{border-block:1px solid var(--line);background:var(--bg-2)}
+    .benefit{display:grid;grid-template-columns:30px 1fr;gap:4px 18px;align-items:center;padding-block:24px}
+    .benefit + .benefit{border-top:1px solid var(--line)}
+    .benefit svg{width:30px;height:30px;color:var(--moss);fill:none;stroke:currentColor;stroke-width:1.4}
+    .benefit h2{font-family:var(--font-en);font-weight:500;font-size:22px;line-height:1.3;letter-spacing:-.01em;white-space:nowrap}
+    .benefit p{grid-column:2;font-size:var(--fs-sub);color:var(--ink-2)}
+    @media (min-width:781px){
+      .benefits .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+      .benefit{display:block;padding:36px 32px}
+      .benefit:first-child{padding-left:0}
+      .benefit + .benefit{border-top:0;border-left:1px solid var(--line)}
+      .benefit svg{margin:0 0 16px -2px}
+      .benefit p{margin-top:8px}
     }
 
     /* ── Section common ───────────────────────────────── */
-    section.block{
-      padding:clamp(72px,9vw,128px) 0;
+    .block h2,.day h2,.access h2{font-family:var(--font-en);font-weight:400;font-size:var(--fs-h2);line-height:1.08;letter-spacing:-.018em}
+    .block h2 em{font-style:normal;font-weight:500;color:var(--moss)}
+    .lead{margin-top:20px;max-width:34em;font-size:var(--fs-lead);line-height:1.85;color:var(--ink-2)}
+    .lead strong{font-weight:500;color:var(--ink)}
+    .section-head{margin-bottom:36px}
+    .block h3{font-family:var(--font-en);font-weight:500;font-size:20px;line-height:1.3;letter-spacing:-.005em}
+    .block h3 small{display:block;margin-top:4px;font-size:13px;font-weight:400;line-height:1.5;letter-spacing:.05em;color:var(--muted)}
+    @media (min-width:1025px){
+      .block h2{font-weight:300}
+      .section-head{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:56px}
+      .section-head .lead{margin-top:0}
     }
-    .section-head{
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:clamp(24px,4vw,56px);
-      align-items:end;
-      padding:0 var(--gutter);
-      max-width:var(--max-w);
-      margin:0 auto clamp(40px,5vw,64px);
-    }
-    @media (max-width:780px){
-      .section-head{grid-template-columns:1fr}
-    }
-    .section-head h2{
-      font-family:var(--font-en);
-      font-weight:300;
-      font-size:var(--fs-h2);
-      line-height:1.08;
-      letter-spacing:-.018em;
-      color:var(--ink);
-    }
-    .section-head h2 em{font-style:normal;color:var(--moss);font-weight:500}
-    .section-head .jp{
-      font-family:var(--font-jp);
-      font-size:14px;
-      color:var(--ink-2);
-      line-height:1.85;
-      max-width:30em;
-    }
-    .section-head .jp strong{color:var(--ink);font-weight:500}
 
     /* ── Floor map ─────────────────────────────────────── */
-    .floor{
-      background:var(--bg);
+    .floor{background:var(--bg)}
+    .plan{padding:11px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+    .plan-title{display:flex;justify-content:space-between;gap:12px;padding-bottom:9px;margin-bottom:11px;border-bottom:1px dashed var(--line);letter-spacing:.06em}
+    .stage{position:relative}
+    .plan-svg{
+      width:100%;height:auto;
+      background:
+        linear-gradient(rgba(138,133,124,.08) 1px,transparent 1px) 0 0/20px 20px,
+        linear-gradient(90deg,rgba(138,133,124,.08) 1px,transparent 1px) 0 0/20px 20px;
     }
-    .floor-wrap{
-      max-width:var(--max-w);
-      margin:0 auto;
-      padding:0 var(--gutter);
-      display:grid;
-      grid-template-columns:1.45fr .55fr;
-      gap:clamp(28px,4vw,56px);
-      align-items:start;
-    }
-    @media (max-width:1024px){
-      .floor-wrap{grid-template-columns:1fr}
-    }
-    .plan{
-      position:relative;
-      background:var(--surface);
-      border:1px solid var(--line);
-      padding:clamp(20px,3vw,36px);
+    .plan-svg .room{stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
+    .plan-svg .loop{fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:4 4;opacity:.55;vector-effect:non-scaling-stroke}
+    .plan-svg .d{fill:none;stroke:currentColor;stroke-width:.8;opacity:.6}
+    .plan-svg text{fill:currentColor;text-anchor:middle;font-family:var(--font-en);font-weight:500;font-size:17px;letter-spacing:1.5px}
+    .plan-svg .t{font-size:22px;letter-spacing:2px}
+    .plan-svg .s{font-family:var(--font-mono);font-weight:400;font-size:15px;letter-spacing:.4px}
+    .z-work{color:var(--ink)} .z-train{color:var(--bg)} .z-recover{color:#fff}
+    .z-in{color:var(--accent-ink)}
+
+    /* 駒：枠にはまって止まる。--x・--y は図の中の位置 */
+    .stage{--work-x:21%;--train-x:61.75%;--recover-x:92.4%;--dock:39.33%}
+    .cell,.door,.tile{
+      position:absolute;left:var(--x);top:var(--y);
+      width:var(--w);aspect-ratio:1;margin:calc(var(--w) / -2) 0 0 calc(var(--w) / -2);
       border-radius:var(--radius);
     }
-    .plan-title{
-      display:flex;
-      justify-content:space-between;
-      align-items:baseline;
-      gap:12px;
-      padding-bottom:14px;
-      margin-bottom:18px;
-      border-bottom:1px dashed var(--line);
+    .cell,.door{--w:7.8%}
+    .cell{--y:var(--dock);border:1.5px dashed;transition:scale .35s var(--ease) .15s}
+    .cell.work{--x:var(--work-x);background:var(--sand);color:var(--ink-2)}
+    .cell.train{--x:var(--train-x);background:var(--moss);color:var(--bg)}
+    .cell.recover{--x:var(--recover-x);background:var(--accent);color:#fff}
+    .door{--x:83%;--y:89.4%}
+    .tile{
+      --x:var(--work-x);--y:var(--dock);--w:5.9%;
+      border:1.5px solid var(--ink);background:#fff;
+      cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+      transition:translate .48s cubic-bezier(.3,1.25,.5,1),scale .13s;
+      transition:translate .48s linear(0,.089,.277,.483,.666,.807,.907,.97,1.006,1.022,1.027,1.025,1.02,1.014,1.009,1.005,1.003,1.001,1),scale .13s;
     }
-    .plan-title .id{
-      font-family:var(--font-mono);
-      font-size:11px;
-      letter-spacing:.22em;
-      color:var(--muted);
-      text-transform:uppercase;
+    .tile::before{content:"";position:absolute;inset:-9px}
+    .tile::after{content:"";position:absolute;inset:28%;background:var(--accent);rotate:45deg}
+    .stage.dragging .tile{scale:.96;cursor:grabbing;transition:scale .1s}
+    .floor-wrap:has(.legend .work :checked) .cell.work,
+    .floor-wrap:has(.legend .train :checked) .cell.train,
+    .floor-wrap:has(.legend .recover :checked) .cell.recover{border-style:solid;scale:1.08}
+
+    .legend{display:grid;gap:12px;margin-top:16px}
+    .legend-item{position:relative;display:grid;grid-template-columns:28px 1fr;gap:16px;padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);transition:scale .1s}
+    .legend-item:active{scale:.985}
+    .legend-item input{position:absolute;inset:-1px;appearance:none;border:1px solid transparent;border-radius:var(--radius);cursor:pointer;transition:border-color .2s}
+    .legend-item input:checked{border:2px solid var(--ink)}
+    .sw{display:grid;place-items:center;width:28px;height:28px;background:var(--sand)}
+    .sw::after{content:"";width:10px;height:10px;background:var(--ink);rotate:45deg;scale:0;transition:scale .3s cubic-bezier(.3,1.45,.5,1) .15s}
+    .train .sw{background:var(--moss)} .recover .sw{background:var(--accent)}
+    :is(.train,.recover) .sw::after{background:#fff}
+    .legend-item:has(:checked) .sw::after{scale:1}
+    .legend-item p{margin-top:8px;font-size:var(--fs-sub);color:var(--ink-2)}
+    .legend-item .cap{margin-top:6px;font-size:var(--fs-cap);color:var(--muted)}
+
+    @media (max-width:640px){
+      /* 図の字を 12px 以上に保つため、細かい書き込みを外して大きな名前だけにする */
+      .plan-svg :is(.s,.fine,.zone .d){display:none}
+      .plan-svg text,.plan-svg .t{font-size:33px;letter-spacing:0}
+      .plan-svg .z-recover .t{letter-spacing:-.6px}
+      .plan-svg .solo{translate:0 14px}
+      .stage{--work-x:22.5%;--train-x:60%;--recover-x:87.5%;--dock:33.5%}
+      .cell,.door{--w:13.4%} .tile{--w:11%}
     }
-    .plan-title .scale{
-      font-family:var(--font-mono);
-      font-size:11px;
-      letter-spacing:.18em;
-      color:var(--muted);
-      text-transform:uppercase;
+    @media (max-width:640px) and (min-height:600px){
+      /* 下の札を選んだときに駒の動きが見えるよう、図を帯の下に留める */
+      .plan{position:sticky;top:var(--head);z-index:2}
+      .plan::after{content:"";position:absolute;inset:calc(100% + 1px) -1px auto;height:12px;background:var(--bg)}
+      .legend input{scroll-margin-top:260px}
     }
-    .plan-svg{
-      width:100%;
-      height:auto;
-      display:block;
-      aspect-ratio:16/9;
-      background:
-        linear-gradient(rgba(138,133,124,.08) 1px,transparent 1px),
-        linear-gradient(90deg,rgba(138,133,124,.08) 1px,transparent 1px);
-      background-size:20px 20px;
+    @media (min-width:641px){
+      .plan{padding:24px} .plan-title{padding-bottom:14px;margin-bottom:18px;letter-spacing:.14em}
+      .legend-item{padding:20px}
     }
-    .legend{
-      display:flex;
-      flex-direction:column;
-      gap:18px;
-      padding-top:8px;
+    @media (min-width:641px) and (max-width:799.98px),(min-width:1025px) and (max-width:1239.98px){.plan-svg .s{font-size:17px;letter-spacing:0}}
+    @media (min-width:1025px){
+      .floor-wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(28px,4vw,48px)}
+      .plan{position:sticky;top:calc(var(--head) + 24px);align-self:start}
+      .legend{margin-top:0}
     }
-    .legend-item{
-      display:grid;
-      grid-template-columns:auto 1fr;
-      gap:16px;
-      padding:18px 20px;
-      border:1px solid var(--line);
-      background:var(--surface);
-      transition:transform var(--dur) var(--ease),border-color var(--dur) var(--ease);
-    }
-    .legend-item:hover{
-      border-color:var(--ink-2);
-      transform:translateY(-2px);
-    }
-    .legend-item .sw{
-      width:28px;height:28px;
-      margin-top:4px;
-      border:1px solid rgba(0,0,0,.08);
-    }
-    .legend-item.work .sw{background:var(--sand)}
-    .legend-item.train .sw{background:var(--moss);opacity:.9}
-    .legend-item.recover .sw{background:var(--accent)}
-    .legend-item h4{
-      font-family:var(--font-en);
-      font-weight:500;
-      font-size:17px;
-      letter-spacing:-.005em;
-      color:var(--ink);
-      margin-bottom:2px;
-    }
-    .legend-item h4 small{
-      display:block;
-      font-family:var(--font-jp);
-      font-size:11px;
-      font-weight:400;
-      color:var(--muted);
-      letter-spacing:.12em;
-      margin-top:2px;
-    }
-    .legend-item p{
-      font-family:var(--font-jp);
-      font-size:13px;
-      color:var(--ink-2);
-      line-height:1.7;
-    }
-    .legend-item .area{
-      font-family:var(--font-mono);
-      font-size:11px;
-      letter-spacing:.15em;
-      color:var(--muted);
-      margin-top:6px;
-      text-transform:uppercase;
+    @media (min-width:1200px){
+      /* 図と札の下端をそろえる */
+      .plan{position:static;align-self:stretch;display:flex;flex-direction:column}
+      .stage{margin-block:auto}
+      .legend{align-content:space-between}
+      .legend h3{display:flex;align-items:baseline;gap:12px}
+      .legend h3 small{margin-top:0}
     }
 
     /* ── Facilities ───────────────────────────────────── */
-    .facilities{
-      background:var(--bg);
-      border-top:1px solid var(--line);
-    }
-    .fac-grid{
-      max-width:var(--max-w);
-      margin:0 auto;
-      padding:0 var(--gutter);
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:clamp(20px,2.5vw,32px);
-    }
-    @media (max-width:1024px){
-      .fac-grid{grid-template-columns:repeat(2,1fr)}
-    }
-    @media (max-width:640px){
-      .fac-grid{grid-template-columns:1fr}
-    }
-    .fac{
-      display:flex;flex-direction:column;
-      gap:14px;
-    }
-    .fac-img{
-      aspect-ratio:4/5;
-      overflow:hidden;
-      border-radius:var(--radius-lg);
-      background:var(--concrete);
-      position:relative;
-    }
-    .fac-img img{
-      width:100%;height:100%;object-fit:cover;
-      transition:transform 800ms var(--ease);
-      filter:saturate(.85) contrast(1.02);
-    }
-    .fac:hover .fac-img img{transform:scale(1.04)}
-    .fac-img .tag{
-      position:absolute;
-      top:14px;left:14px;
-      font-family:var(--font-mono);
-      font-size:10px;
-      letter-spacing:.22em;
-      color:var(--ink);
-      background:rgba(244,239,230,.92);
-      padding:6px 10px;
-      text-transform:uppercase;
-    }
-    .fac-num{
-      font-family:var(--font-mono);
-      font-size:11px;
-      letter-spacing:.22em;
-      color:var(--muted);
-      text-transform:uppercase;
-    }
-    .fac h3{
-      font-family:var(--font-en);
-      font-weight:500;
-      font-size:20px;
-      letter-spacing:-.005em;
-      color:var(--ink);
-      margin-top:-4px;
-    }
-    .fac h3 small{
-      display:block;
-      font-family:var(--font-jp);
-      font-size:12px;
-      font-weight:400;
-      color:var(--muted);
-      letter-spacing:.05em;
-      margin-top:4px;
-    }
-    .fac p{
-      font-family:var(--font-jp);
-      font-size:13.5px;
-      color:var(--ink-2);
-      line-height:1.75;
-    }
+    .facilities{border-top:1px solid var(--line);background:var(--bg)}
+    .fac-grid{display:grid;gap:44px 28px}
+    .fac-img{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:var(--radius-lg);background:var(--concrete)}
+    .fac-img .cap{position:absolute;top:14px;left:14px;padding:4px 10px;background:var(--bg);color:var(--ink)}
+    .fac > .cap{margin-top:14px}
+    .fac h3{margin-top:4px}
+    .fac h3 + p{margin-top:10px;font-size:var(--fs-sub);color:var(--ink-2)}
+    @media (min-width:641px){.fac-grid{grid-template-columns:1fr 1fr;row-gap:56px} .fac-img{aspect-ratio:4/5}}
+    @media (min-width:1025px){.fac-grid{grid-template-columns:repeat(3,1fr);gap:64px 32px}}
 
     /* ── Day timeline ─────────────────────────────────── */
-    .day{
-      background:var(--bg-2);
-      border-top:1px solid var(--line);
-      border-bottom:1px solid var(--line);
-    }
-    .day-wrap{
-      max-width:var(--max-w);
-      margin:0 auto;
-      padding:0 var(--gutter);
-      display:grid;
-      grid-template-columns:1fr 1.4fr;
-      gap:clamp(28px,4vw,72px);
-      align-items:start;
-    }
-    @media (max-width:1024px){
-      .day-wrap{grid-template-columns:1fr}
-    }
-    .day-intro h2{
-      font-family:var(--font-en);
-      font-weight:300;
-      font-size:var(--fs-h2);
-      line-height:1.08;
-      letter-spacing:-.018em;
-      color:var(--ink);
-    }
-    .day-intro h2 em{font-style:normal;color:var(--moss);font-weight:500}
-    .day-intro .jp{
-      margin-top:18px;
-      font-family:var(--font-jp);
-      font-size:14px;
-      color:var(--ink-2);
-      line-height:1.85;
-    }
-    .day-intro .note{
-      margin-top:32px;
-      padding:18px 20px;
-      border:1px solid var(--line);
-      background:var(--surface);
-      font-family:var(--font-mono);
-      font-size:11px;
-      letter-spacing:.18em;
-      color:var(--ink-2);
-      text-transform:uppercase;
-      line-height:1.8;
-    }
-    .day-intro .note b{color:var(--accent);font-weight:500;letter-spacing:.18em}
-
-    .timeline{
-      position:relative;
-      padding-left:14px;
-    }
-    .timeline::before{
-      content:"";
-      position:absolute;
-      left:0;top:6px;bottom:6px;
-      width:1px;
-      background:var(--line);
-    }
-    .tl-row{
-      display:grid;
-      grid-template-columns:90px 1fr auto;
-      gap:18px;
-      align-items:baseline;
-      padding:18px 0;
-      border-bottom:1px dashed var(--line);
-      position:relative;
-    }
-    .tl-row::before{
-      content:"";
-      position:absolute;
-      left:-19px;top:24px;
-      width:9px;height:9px;
-      background:var(--bg-2);
-      border:1px solid var(--ink-2);
-      border-radius:50%;
-    }
-    .tl-row.train::before{background:var(--moss);border-color:var(--moss)}
-    .tl-row.recover::before{background:var(--accent);border-color:var(--accent)}
-    .tl-row.work::before{background:var(--sand);border-color:var(--wood)}
-    .tl-row:last-child{border-bottom:none}
-
-    .tl-time{
-      font-family:var(--font-mono);
-      font-variant-numeric:tabular-nums;
-      font-size:16px;
-      font-weight:500;
-      color:var(--ink);
-      letter-spacing:.05em;
-      white-space:nowrap;
-    }
-    .tl-body h4{
-      font-family:var(--font-en);
-      font-weight:500;
-      font-size:16px;
-      letter-spacing:-.005em;
-      color:var(--ink);
-    }
-    .tl-body p{
-      margin-top:4px;
-      font-family:var(--font-jp);
-      font-size:13px;
-      color:var(--ink-2);
-      line-height:1.7;
-    }
-    .tl-zone{
-      font-family:var(--font-mono);
-      font-size:10px;
-      letter-spacing:.22em;
-      color:var(--muted);
-      text-transform:uppercase;
-      align-self:start;
-      padding-top:3px;
-      white-space:nowrap;
-    }
-    .tl-row.train .tl-zone{color:var(--moss)}
-    .tl-row.recover .tl-zone{color:var(--accent)}
-    @media (max-width:640px){
-      .tl-row{grid-template-columns:64px 1fr;row-gap:4px}
-      .tl-zone{grid-column:2;padding-top:0}
+    .day{border-block:1px solid var(--line);background:var(--bg-2)}
+    .note{margin-top:28px;padding:16px 20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);font-size:var(--fs-sub);color:var(--ink-2)}
+    .note b{font-weight:500;color:var(--accent-ink)}
+    .timeline{position:relative;margin-top:36px;padding-left:18px}
+    .timeline::before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:1px;background:var(--concrete)}
+    .tl-row{position:relative;display:grid;grid-template-columns:56px 1fr auto;gap:4px 14px;align-items:baseline;padding-block:18px}
+    .tl-row + .tl-row{border-top:1px dashed var(--concrete)}
+    .tl-row::before{content:"";position:absolute;left:-18px;top:27px;width:9px;height:9px;border:1px solid var(--wood);border-radius:50%;background:var(--sand)}
+    .tl-row.train::before{border-color:var(--moss);background:var(--moss)}
+    .tl-row.recover::before{border-color:var(--accent);background:var(--accent)}
+    .tl-time{font-weight:500;letter-spacing:.02em}
+    .tl-body{display:contents}
+    .tl-body h3{font-size:17px}
+    .tl-body p{grid-area:2/2/auto/-1;font-size:var(--fs-sub);color:var(--ink-2)}
+    .tl-row .cap{grid-area:1/3}
+    .tl-row.train .cap{color:var(--moss)}
+    .tl-row.recover .cap{color:var(--accent-ink)}
+    @media (min-width:1025px){
+      .day-wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:72px;align-items:start}
+      .timeline{margin-top:0}
+      .tl-row{grid-template-columns:84px 1fr auto}
     }
 
     /* ── Plans ────────────────────────────────────────── */
-    .plans{
-      background:var(--bg);
-    }
-    .plans-grid{
-      max-width:var(--max-w);
-      margin:0 auto;
-      padding:0 var(--gutter);
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:clamp(20px,2.4vw,28px);
-      align-items:stretch;
-    }
-    @media (max-width:1024px){
-      .plans-grid{grid-template-columns:1fr}
-    }
-    .plan-card{
-      display:flex;
-      flex-direction:column;
-      gap:18px;
-      padding:32px 28px 28px;
-      background:var(--surface);
-      border:1px solid var(--line);
-      border-radius:var(--radius);
-      transition:transform var(--dur) var(--ease),border-color var(--dur) var(--ease);
-    }
-    .plan-card:hover{border-color:var(--ink-2);transform:translateY(-2px)}
-    .plan-card.featured{
-      background:var(--ink);
-      border-color:var(--ink);
-      color:var(--bg);
-      position:relative;
-    }
-    .plan-card.featured .pc-name,
-    .plan-card.featured .pc-price{color:var(--bg)}
-    .plan-card.featured .pc-price small{color:var(--concrete)}
-    .plan-card.featured .pc-tag-line{color:var(--concrete)}
-    .plan-card.featured ul li{color:var(--bg-2)}
-    .plan-card.featured ul li::before{background:var(--accent)}
-    .plan-card.featured .pc-cta{background:var(--accent);border-color:var(--accent);color:var(--bg)}
-    .plan-card.featured .pc-cta:hover{background:var(--accent-d);border-color:var(--accent-d)}
-    .plan-card.featured .pc-flag{
-      position:absolute;
-      top:-1px;right:-1px;
-      background:var(--accent);
-      color:var(--bg);
-      font-family:var(--font-mono);
-      font-size:10px;
-      letter-spacing:.22em;
-      padding:7px 12px;
-      text-transform:uppercase;
-    }
-    .pc-name{
-      font-family:var(--font-en);
-      font-weight:500;
-      font-size:22px;
-      letter-spacing:.02em;
-      color:var(--ink);
-      white-space:nowrap;
-    }
-    .pc-tag-line{
-      font-family:var(--font-jp);
-      font-size:12px;
-      color:var(--muted);
-      margin-top:-12px;
-    }
-    .pc-price{
-      font-family:var(--font-en);
-      font-weight:500;
-      font-size:40px;
-      line-height:1;
-      letter-spacing:-.02em;
-      color:var(--ink);
-      white-space:nowrap;
-      font-variant-numeric:tabular-nums;
-    }
-    .pc-price small{
-      font-family:var(--font-en-body);
-      font-size:13px;
-      font-weight:400;
-      color:var(--muted);
-      letter-spacing:.05em;
-      margin-left:.4em;
-    }
-    .pc-price .yen{
-      font-family:var(--font-en-body);
-      font-size:.55em;
-      font-weight:400;
-      color:var(--muted);
-      margin-right:.18em;
-      vertical-align:.18em;
-    }
-    .plan-card ul{
-      list-style:none;
-      display:flex;flex-direction:column;gap:9px;
-      padding:18px 0;
-      border-top:1px dashed var(--line);
-    }
-    .plan-card.featured ul{border-top-color:rgba(255,255,255,.18)}
-    .plan-card ul li{
-      font-family:var(--font-jp);
-      font-size:13.5px;
-      color:var(--ink-2);
-      padding-left:18px;
-      position:relative;
-      line-height:1.65;
-    }
-    .plan-card ul li::before{
-      content:"";
-      position:absolute;
-      left:0;top:.65em;
-      width:8px;height:1px;
-      background:var(--moss);
-    }
-    .pc-cta{
-      margin-top:auto;
-      font-family:var(--font-en);
-      font-size:12px;
-      font-weight:600;
-      letter-spacing:.22em;
-      text-transform:uppercase;
-      padding:14px 18px;
-      border:1px solid var(--ink);
-      color:var(--ink);
-      background:transparent;
-      text-align:center;
-      transition:background var(--dur) var(--ease),color var(--dur) var(--ease);
-      white-space:nowrap;
-    }
-    .pc-cta:hover{background:var(--ink);color:var(--bg)}
+    .plans{background:var(--bg)}
+    .plans-grid{display:grid;gap:20px}
+    .plan-card{position:relative;display:flex;flex-direction:column;padding:32px 24px 24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+    .plan-card h3{font-size:22px;letter-spacing:.02em}
+    .pc-price{margin-block:20px 18px;font-family:var(--font-en);font-weight:500;font-size:40px;line-height:1;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .pc-price small{margin-left:.5em;font-family:var(--font-body);font-size:14px;font-weight:400;letter-spacing:.03em;color:var(--muted)}
+    .yen{margin-right:.15em;font-family:var(--font-body);font-size:.55em;font-weight:400;color:var(--muted);vertical-align:.18em}
+    .plan-card ul{display:grid;gap:8px;margin-bottom:24px;padding-top:18px;border-top:1px dashed var(--line)}
+    .plan-card li{position:relative;padding-left:18px;font-size:var(--fs-sub);color:var(--ink-2)}
+    .plan-card li::before{content:"";position:absolute;left:0;top:.85em;width:8px;height:1px;background:var(--moss)}
+    .plan-card .btn{margin-top:auto}
+    .plan-card.featured{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+    .featured :is(h3 small,.pc-price small,.yen){color:var(--concrete)}
+    .featured ul{border-top-color:rgba(255,255,255,.2)}
+    .featured li{color:var(--bg-2)}
+    .featured li::before{background:var(--accent)}
+    .pc-flag{position:absolute;top:0;right:0;padding:5px 12px;background:var(--accent);color:#fff;letter-spacing:.1em}
+    @media (min-width:1025px){.plans-grid{grid-template-columns:repeat(3,1fr);gap:28px} .plan-card{padding:32px 28px 28px}}
 
     /* ── Access ──────────────────────────────────────── */
-    .access{
-      background:var(--ink);
-      color:var(--bg);
-      padding:clamp(72px,8vw,120px) 0;
+    .access{background:var(--ink);color:var(--bg)}
+    .access h2 em{color:var(--moss-lt)}
+    .access .lead{color:var(--concrete)}
+    .access b{font-weight:500;color:var(--bg)}
+    .members{margin-block:28px 32px;padding:18px 20px;border:1px solid var(--accent);border-radius:var(--radius);font-size:var(--fs-sub);line-height:1.8}
+    .members b{color:var(--accent-lt)}
+    .access .btn:not(.fill){border-color:var(--bg);color:var(--bg)}
+    .access dl{margin-top:44px;border-top:1px solid rgba(255,255,255,.16)}
+    .access dt{padding-top:16px;color:var(--concrete)}
+    .access dd{padding:2px 0 16px;border-bottom:1px solid rgba(255,255,255,.16);font-family:var(--font-body)}
+    .access dd small{display:block;margin-top:2px;font-size:14px;color:var(--concrete)}
+    @media (min-width:641px){
+      .access dl{display:grid;grid-template-columns:120px 1fr}
+      .access dt{padding-top:20px;border-bottom:1px solid rgba(255,255,255,.16)}
+      .access dd{padding-block:16px}
     }
-    .access-wrap{
-      max-width:var(--max-w);
-      margin:0 auto;
-      padding:0 var(--gutter);
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:clamp(32px,5vw,72px);
-      align-items:start;
-    }
-    @media (max-width:1024px){
-      .access-wrap{grid-template-columns:1fr}
-    }
-    .access h2{
-      font-family:var(--font-en);
-      font-weight:300;
-      font-size:var(--fs-h2);
-      line-height:1.08;
-      letter-spacing:-.018em;
-      color:var(--bg);
-    }
-    .access h2 em{font-style:normal;color:var(--moss-2);font-weight:500}
-    .access .lead{
-      margin-top:20px;
-      font-family:var(--font-jp);
-      font-size:14px;
-      color:var(--concrete);
-      line-height:1.85;
-      max-width:34em;
-    }
-    .access .lead b{color:var(--bg);font-weight:500}
-    .access dl{
-      display:grid;
-      grid-template-columns:auto 1fr;
-      gap:18px 28px;
-      margin-top:0;
-      border-top:1px solid rgba(255,255,255,.12);
-    }
-    .access dt,.access dd{
-      padding:16px 0 0;
-      border-bottom:1px solid rgba(255,255,255,.12);
-      padding-bottom:16px;
-    }
-    .access dt{
-      font-family:var(--font-mono);
-      font-size:11px;
-      letter-spacing:.22em;
-      color:var(--concrete);
-      text-transform:uppercase;
-      white-space:nowrap;
-    }
-    .access dd{
-      font-family:var(--font-en-body);
-      font-size:14.5px;
-      color:var(--bg);
-      letter-spacing:.005em;
-    }
-    .access dd .jp{
-      display:block;
-      font-family:var(--font-jp);
-      font-size:12px;
-      color:var(--concrete);
-      margin-top:4px;
-    }
-    .access .members{
-      margin-top:28px;
-      padding:18px 20px;
-      border:1px solid var(--accent);
-      color:var(--bg);
-      font-family:var(--font-jp);
-      font-size:13px;
-      line-height:1.8;
-    }
-    .access .members b{
-      color:var(--accent);
-      font-weight:500;
-      letter-spacing:.05em;
-    }
-    .access-cta{
-      margin-top:32px;
-      display:flex;gap:18px;flex-wrap:wrap;
-    }
+    @media (min-width:1025px){.access-wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start} .access dl{margin-top:0}}
 
     /* ── Footer ──────────────────────────────────────── */
-    footer.foot{
-      background:var(--bg);
-      border-top:1px solid var(--line);
-      padding:32px var(--gutter);
-      max-width:var(--max-w);
-      margin:0 auto;
-      display:flex;
-      flex-wrap:wrap;
-      gap:18px;
-      justify-content:space-between;
-      align-items:center;
-    }
-    footer.foot .fnote{
-      font-family:var(--font-mono);
-      font-size:10px;
-      letter-spacing:.22em;
-      color:var(--muted);
-      text-transform:uppercase;
-    }
-    footer.foot .fbrand{
-      font-family:var(--font-en);
-      font-weight:600;
-      font-size:13px;
-      letter-spacing:.22em;
-      color:var(--ink);
-      white-space:nowrap;
-    }
+    .foot{border-top:1px solid var(--line);background:var(--bg)}
+    .foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-block:28px}
+    .foot b{font-family:var(--font-en);font-weight:600;font-size:14px;letter-spacing:.22em;white-space:nowrap}
+    @media (max-width:760px){.foot .wrap{display:grid;justify-content:start}}
 
-    /* ── Mobile typography promote (Light → 400) ─────── */
-    @media (max-width:768px){
-      .hero h1, .section-head h2, .day-intro h2, .access h2{
-        font-weight:400;
-      }
+    /* ── Hover：マウスのある端末だけ ─────────────────── */
+    @media (hover:hover){
+      .btn:hover{background-color:var(--ink);color:var(--bg)}
+      .btn.fill:hover{border-color:var(--accent-ink);background-color:var(--accent-ink);color:#fff}
+      .access .btn:not(.fill):hover{background-color:var(--bg);color:var(--ink)}
+      .btn.go:hover::after{translate:4px 0}
+      .brand:hover::before{rotate:135deg}
+      .legend-item input:not(:checked):hover{border-color:var(--ink-2)}
+      .tile:hover{scale:1.08}
+    }
+    @media (hover:hover) and (max-width:959.98px){#site-menu a:not(.btn):hover{background-color:var(--ink);color:var(--bg)}}
+    @media (hover:hover) and (min-width:960px){#site-menu a:not(.btn):hover{color:var(--ink);background-size:100% 1px}}
+
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{transition-duration:.01ms !important;transition-delay:0s !important}
     }
   </style>
 </head>
 <body>
+<a class="skip" href="#main">本文へ</a>
 
 <header class="mast" id="mast">
-  <a class="brand" href="#top" aria-label="ATELIER FIT トップへ">
-    <span class="mark" aria-hidden="true"></span>
-    <span class="nowrap">ATELIER&nbsp;FIT</span>
-  </a>
-  <nav aria-label="主要ナビゲーション">
-    <ul>
-      <li><a href="#floor">Floor</a></li>
-      <li><a href="#facilities">Facilities</a></li>
-      <li><a href="#day">A Day</a></li>
-      <li><a href="#plans">Plans</a></li>
-      <li><a href="#access">Access</a></li>
-    </ul>
-  </nav>
-  <a class="cta" href="#access">Book a Tour</a>
+  <div class="wrap">
+    <a class="brand" href="#main" aria-label="ATELIER FIT 先頭へ">ATELIER FIT</a>
+    <nav class="site-nav" aria-label="ページ内">
+      <button class="btn s menu-btn" type="button" popovertarget="site-menu" aria-controls="site-menu">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 6h16"/><path d="M1 12h16"/></svg><span>Menu</span>
+      </button>
+      <ul id="site-menu" popover="auto">
+        <li><a href="#floor">Floor<small>フロアマップ</small></a></li>
+        <li><a href="#facilities">Facilities<small>設備</small></a></li>
+        <li><a href="#day">A Day<small>1日の使い方</small></a></li>
+        <li><a href="#plans">Plans<small>料金</small></a></li>
+        <li><a href="#access">Access<small>アクセス</small></a></li>
+        <li><a class="btn s" href="#access">Book a Tour</a></li>
+      </ul>
+    </nav>
+  </div>
 </header>
 
-<main id="top">
+<main id="main">
 
   <!-- ── HERO ────────────────────────────────────────── -->
-  <section class="hero" aria-labelledby="hero-h">
+  <section class="hero wrap" aria-labelledby="hero-h">
     <div>
       <div class="meta">
-        <span class="eyebrow">Tokyo / Sangenjaya — Studio 01</span>
-        <span class="eyebrow tabnum" style="font-family:var(--font-mono);">EST. 2026</span>
+        <p class="cap eyebrow">Tokyo / Sangenjaya — Studio 01</p>
+        <p class="cap eyebrow">Est. 2026</p>
       </div>
-      <h1 id="hero-h">
-        <span class="l">Work<span class="dot" aria-hidden="true"></span></span>
-        <span class="l">Train<span class="dot" aria-hidden="true"></span></span>
-        <span class="l"><em>Repeat.</em></span>
-      </h1>
+      <h1 id="hero-h"><span class="stop">Work</span> <span class="stop">Train</span> <span><em>Repeat.</em></span></h1>
       <p class="sub">
-        <strong class="nowrap">ATELIER&nbsp;FIT</strong> は、コワーキングにジムが内蔵された会員制スタジオ。<br>
-        「ジムにラウンジが付いている」のではなく、<strong>働く場の隣にトレーニングフロアがある</strong>。<br>
-        集中、汗、シャワー、また集中。1 日を 1 フロアで往復するための、東京の旗艦拠点です。
+        <strong>ATELIER&nbsp;FIT</strong>は、<wbr>コワーキングに<wbr>ジムが内蔵された<wbr>会員制スタジオ。<br>
+        「ジムに<wbr>ラウンジが<wbr>付いている」<wbr>のではなく、<span class="ph"><strong>働く場の隣に<wbr>トレーニング<wbr>フロアがある</strong>。</span><br>
+        集中、汗、シャワー、また集中。<span class="ph">1日を<wbr>1フロアで<wbr>往復するための、</span><wbr>東京の旗艦拠点です。
       </p>
-      <div class="hero-cta">
-        <a class="btn-primary" href="#access">Book a Tour</a>
-        <a class="btn-ghost" href="#floor">View Floor Map</a>
+      <div class="btns">
+        <a class="btn fill go" href="#access">Book a Tour</a>
+        <a class="btn" href="#floor">View Floor Map</a>
       </div>
     </div>
     <figure class="hero-photo">
-      <span class="badge"><span class="dot" aria-hidden="true"></span>Now Open — Members Only</span>
-      <img
-        src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=1200&q=80"
-        alt="自然光が差し込むコンクリート床のラウンジ。木製テーブルと観葉植物に囲まれた、コワーキング兼ジム空間。"
-        loading="eager"
-        width="900" height="1200">
+      <picture>
+        <source media="(max-width:1024px)" sizes="calc(100vw - 40px)"
+                srcset="https://images.unsplash.com/photo-1594732832278-abd644401426?auto=format&fit=crop&q=65&ar=4:3&crop=focalpoint&fp-x=.45&fp-y=.68&fp-z=1.3&w=480 480w, https://images.unsplash.com/photo-1594732832278-abd644401426?auto=format&fit=crop&q=45&ar=4:3&crop=focalpoint&fp-x=.45&fp-y=.68&fp-z=1.3&w=960 960w, https://images.unsplash.com/photo-1594732832278-abd644401426?auto=format&fit=crop&q=45&ar=4:3&crop=focalpoint&fp-x=.45&fp-y=.68&fp-z=1.3&w=1440 1440w">
+        <img src="https://images.unsplash.com/photo-1594732832278-abd644401426?auto=format&fit=crop&q=55&ar=3:4&crop=focalpoint&fp-x=.42&fp-y=.7&fp-z=1.25&w=720" sizes="462px"
+             srcset="https://images.unsplash.com/photo-1594732832278-abd644401426?auto=format&fit=crop&q=65&ar=3:4&crop=focalpoint&fp-x=.42&fp-y=.7&fp-z=1.25&w=480 480w, https://images.unsplash.com/photo-1594732832278-abd644401426?auto=format&fit=crop&q=45&ar=3:4&crop=focalpoint&fp-x=.42&fp-y=.7&fp-z=1.25&w=960 960w, https://images.unsplash.com/photo-1594732832278-abd644401426?auto=format&fit=crop&q=45&ar=3:4&crop=focalpoint&fp-x=.42&fp-y=.7&fp-z=1.25&w=1440 1440w"
+             alt="セージ色の壁に向かって二人が仕事をしているワークスペース。手前に白木の長机とノートパソコン、左に大きな観葉植物。" width="800" height="1066" fetchpriority="high">
+      </picture>
+      <span class="cap badge">Now Open — Members &amp; Drop-in</span>
     </figure>
   </section>
 
   <!-- ── BENEFITS ────────────────────────────────────── -->
-  <section class="benefits" aria-label="施設の主要スペック">
-    <div class="benefits-grid">
+  <section class="benefits" aria-label="どの会員も使えるもの">
+    <div class="wrap">
       <div class="benefit">
-        <div class="ic" aria-hidden="true">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-            <path d="M2 9c5-5 15-5 20 0"/><path d="M5 12c4-4 10-4 14 0"/><path d="M8 15c2-2 6-2 8 0"/><circle cx="12" cy="18.5" r="1" fill="currentColor"/>
-          </svg>
-        </div>
-        <h3 class="nowrap">Wi-Fi 1Gbps</h3>
-        <p>専用線。1人 1ポートの有線も用意。会議が落ちない安心。</p>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9c5-5 15-5 20 0"/><path d="M5 12c4-4 10-4 14 0"/><path d="M8 15c2-2 6-2 8 0"/><circle cx="12" cy="18.5" r="1" fill="currentColor"/></svg>
+        <h2>Wi-Fi 1Gbps</h2>
+        <p>専用線。<wbr>1人1ポートの<wbr>有線も用意。<wbr>会議が<wbr>落ちない安心。</p>
       </div>
       <div class="benefit">
-        <div class="ic" aria-hidden="true">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
-          </svg>
-        </div>
-        <h3 class="nowrap">24h Shower</h3>
-        <p>朝ラン後も深夜の集中の後も。シャワー10基・ロッカー常時稼働。</p>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <h2>24h Shower</h2>
+        <p>朝ラン後も<wbr>深夜の集中の後も。<wbr>シャワー10基・<wbr>ロッカー常時稼働。</p>
       </div>
       <div class="benefit">
-        <div class="ic" aria-hidden="true">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-            <path d="M5 11h11v4a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 12h2a2 2 0 0 1 0 4h-2"/><path d="M8 4c0 1 1 1 1 2.5S8 8 8 9"/><path d="M12 4c0 1 1 1 1 2.5S12 8 12 9"/>
-          </svg>
-        </div>
-        <h3 class="nowrap">Espresso Bar</h3>
-        <p>バリスタ常駐の小さなバー。朝はドリップ、夕方はクラフトビールも 1 杯。</p>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h11v4a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 12h2a2 2 0 0 1 0 4h-2"/><path d="M8 4c0 1 1 1 1 2.5S8 8 8 9"/><path d="M12 4c0 1 1 1 1 2.5S12 8 12 9"/></svg>
+        <h2>Espresso Bar</h2>
+        <p>バリスタ常駐の<wbr>小さなバー。<wbr>朝はドリップ、<wbr>夕方は<wbr>クラフトビールも<wbr>1杯。</p>
       </div>
     </div>
   </section>
 
   <!-- ── FLOOR MAP ──────────────────────────────────── -->
   <section class="block floor" id="floor" aria-labelledby="floor-h">
-    <div class="section-head">
-      <h2 id="floor-h">One floor.<br><em>Three zones.</em></h2>
-      <p class="jp">
-        <strong>1 フロア・約 580㎡</strong>。働くゾーン（Work）／鍛えるゾーン（Train）／回復するゾーン（Recover）を色で塗り分けました。動線は環状で、デスクからシャワーまで 30 秒・トレーニングフロアまで 15 秒。
-      </p>
-    </div>
-    <div class="floor-wrap">
-      <div class="plan">
-        <div class="plan-title">
-          <span class="id">// FLOOR PLAN — 03F</span>
-          <span class="scale">SCALE 1:200</span>
-        </div>
-        <svg class="plan-svg" viewBox="0 0 800 450" role="img" aria-labelledby="planTitle planDesc">
-          <title id="planTitle">ATELIER FIT 3階フロアマップ</title>
-          <desc id="planDesc">Work／Train／Recover の3ゾーンを示した平面図。中央に共有のラウンジ。</desc>
-
-          <!-- frame -->
-          <rect x="10" y="10" width="780" height="430" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.4"/>
-
-          <!-- WORK zone (sand) -->
-          <rect x="20" y="20" width="320" height="200" fill="#d9c8a7" opacity=".85"/>
-          <rect x="20" y="20" width="320" height="200" fill="none" stroke="#1a1a1a" stroke-width="1"/>
-          <text x="180" y="60" font-family="Inter Tight,Inter,sans-serif" font-size="22" font-weight="500" fill="#1a1a1a" text-anchor="middle" letter-spacing="2">WORK</text>
-          <text x="180" y="80" font-family="JetBrains Mono,monospace" font-size="10" fill="#5a5650" text-anchor="middle" letter-spacing="2">DESK · POD · LOUNGE</text>
-          <!-- desks (top-left grid) -->
-          <g stroke="#5a5650" stroke-width=".6" fill="none">
-            <rect x="40" y="105" width="38" height="22"/><rect x="40" y="135" width="38" height="22"/><rect x="40" y="165" width="38" height="22"/><rect x="40" y="195" width="38" height="22"/>
-            <rect x="100" y="105" width="38" height="22"/><rect x="100" y="135" width="38" height="22"/><rect x="100" y="165" width="38" height="22"/><rect x="100" y="195" width="38" height="22"/>
-            <rect x="160" y="105" width="38" height="22"/><rect x="160" y="135" width="38" height="22"/><rect x="160" y="165" width="38" height="22"/><rect x="160" y="195" width="38" height="22"/>
-          </g>
-          <!-- meeting pods -->
-          <g stroke="#5a5650" stroke-width=".7" fill="none">
-            <circle cx="245" cy="120" r="22"/><text x="245" y="124" font-family="JetBrains Mono,monospace" font-size="8" fill="#5a5650" text-anchor="middle">POD-1</text>
-            <circle cx="305" cy="120" r="22"/><text x="305" y="124" font-family="JetBrains Mono,monospace" font-size="8" fill="#5a5650" text-anchor="middle">POD-2</text>
-            <rect x="225" y="158" width="100" height="50"/><text x="275" y="186" font-family="JetBrains Mono,monospace" font-size="8" fill="#5a5650" text-anchor="middle">MEETING ROOM</text>
-          </g>
-
-          <!-- TRAIN zone (moss) -->
-          <rect x="340" y="20" width="280" height="280" fill="#4f6b4a" opacity=".82"/>
-          <rect x="340" y="20" width="280" height="280" fill="none" stroke="#1a1a1a" stroke-width="1"/>
-          <text x="480" y="60" font-family="Inter Tight,Inter,sans-serif" font-size="22" font-weight="500" fill="#f4efe6" text-anchor="middle" letter-spacing="2">TRAIN</text>
-          <text x="480" y="80" font-family="JetBrains Mono,monospace" font-size="10" fill="#dcd6c8" text-anchor="middle" letter-spacing="2">GYM · STUDIO</text>
-          <!-- gym equipments -->
-          <g stroke="#f4efe6" stroke-width=".8" fill="none" opacity=".9">
-            <rect x="358" y="100" width="36" height="14"/><rect x="358" y="120" width="36" height="14"/><rect x="358" y="140" width="36" height="14"/>
-            <rect x="408" y="100" width="36" height="14"/><rect x="408" y="120" width="36" height="14"/><rect x="408" y="140" width="36" height="14"/>
-            <rect x="358" y="180" width="86" height="56"/>
-            <circle cx="478" cy="130" r="14"/><circle cx="510" cy="130" r="14"/>
-            <rect x="466" y="180" width="60" height="56"/>
-            <rect x="540" y="100" width="68" height="180"/>
-          </g>
-          <text x="496" y="270" font-family="JetBrains Mono,monospace" font-size="9" fill="#f4efe6" text-anchor="middle" letter-spacing="2">STUDIO · YOGA / HIIT</text>
-
-          <!-- RECOVER zone (accent terracotta) -->
-          <rect x="620" y="20" width="170" height="200" fill="#c4533a" opacity=".82"/>
-          <rect x="620" y="20" width="170" height="200" fill="none" stroke="#1a1a1a" stroke-width="1"/>
-          <text x="705" y="60" font-family="Inter Tight,Inter,sans-serif" font-size="22" font-weight="500" fill="#f4efe6" text-anchor="middle" letter-spacing="2">RECOVER</text>
-          <text x="705" y="80" font-family="JetBrains Mono,monospace" font-size="10" fill="#f4efe6" text-anchor="middle" letter-spacing="1.5">SAUNA · SHOWER</text>
-          <g stroke="#f4efe6" stroke-width=".8" fill="none">
-            <rect x="635" y="100" width="65" height="50"/>
-            <text x="668" y="128" font-family="JetBrains Mono,monospace" font-size="8" fill="#f4efe6" text-anchor="middle">SAUNA</text>
-            <rect x="710" y="100" width="65" height="50"/>
-            <text x="743" y="128" font-family="JetBrains Mono,monospace" font-size="8" fill="#f4efe6" text-anchor="middle">SHOWER ×10</text>
-            <rect x="635" y="160" width="140" height="50"/>
-            <text x="705" y="188" font-family="JetBrains Mono,monospace" font-size="8" fill="#f4efe6" text-anchor="middle">LOCKER · POWDER</text>
-          </g>
-
-          <!-- Cafe / Bar (bottom-left, sand) -->
-          <rect x="20" y="230" width="320" height="70" fill="#d9c8a7" opacity=".5"/>
-          <rect x="20" y="230" width="320" height="70" fill="none" stroke="#1a1a1a" stroke-width="1"/>
-          <text x="180" y="260" font-family="Inter Tight,Inter,sans-serif" font-size="15" font-weight="500" fill="#1a1a1a" text-anchor="middle" letter-spacing="1.5">CAFE &amp; BAR</text>
-          <text x="180" y="278" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a5650" text-anchor="middle" letter-spacing="1.5">ESPRESSO · CRAFT BEER</text>
-
-          <!-- Lounge / circulation center bottom -->
-          <rect x="20" y="310" width="600" height="120" fill="#ece5d5"/>
-          <rect x="20" y="310" width="600" height="120" fill="none" stroke="#1a1a1a" stroke-width="1"/>
-          <text x="320" y="345" font-family="Inter Tight,Inter,sans-serif" font-size="15" font-weight="500" fill="#1a1a1a" text-anchor="middle" letter-spacing="1.5">LOUNGE · LIBRARY</text>
-          <g stroke="#5a5650" stroke-width=".6" fill="none">
-            <rect x="50" y="365" width="80" height="50" rx="4"/>
-            <rect x="150" y="365" width="80" height="50" rx="4"/>
-            <rect x="250" y="365" width="80" height="50" rx="4"/>
-            <rect x="350" y="365" width="120" height="50" rx="4"/>
-            <rect x="490" y="365" width="120" height="50" rx="4"/>
-          </g>
-
-          <!-- Entrance / Reception (bottom right) -->
-          <rect x="620" y="230" width="170" height="200" fill="#f4efe6"/>
-          <rect x="620" y="230" width="170" height="200" fill="none" stroke="#1a1a1a" stroke-width="1"/>
-          <text x="705" y="320" font-family="Inter Tight,Inter,sans-serif" font-size="14" font-weight="500" fill="#1a1a1a" text-anchor="middle" letter-spacing="1.5">RECEPTION</text>
-          <text x="705" y="340" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a5650" text-anchor="middle" letter-spacing="1.5">ENTRY · LIFT</text>
-          <!-- entry arrow -->
-          <line x1="705" y1="420" x2="705" y2="395" stroke="#c4533a" stroke-width="1.5"/>
-          <polygon points="700,400 705,388 710,400" fill="#c4533a"/>
-          <text x="705" y="438" font-family="JetBrains Mono,monospace" font-size="9" fill="#c4533a" text-anchor="middle" letter-spacing="2">IN</text>
-
-          <!-- circulation dashed loop -->
-          <path d="M 200 220 L 200 250 L 480 250 L 480 305 L 705 305 L 705 280" fill="none" stroke="#1a1a1a" stroke-width=".7" stroke-dasharray="4 4" opacity=".55"/>
-
-          <!-- north / scale -->
-          <g transform="translate(740,400)">
-            <circle cx="0" cy="0" r="14" fill="none" stroke="#1a1a1a" stroke-width=".8"/>
-            <polygon points="0,-10 -4,2 0,-2 4,2" fill="#1a1a1a"/>
-            <text x="0" y="-16" font-family="JetBrains Mono,monospace" font-size="8" fill="#1a1a1a" text-anchor="middle" letter-spacing="2">N</text>
-          </g>
-        </svg>
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="floor-h">One floor.<br><em>Three zones.</em></h2>
+        <p class="lead">
+          <strong>1フロア・<wbr>約580㎡</strong>。<wbr><span class="ph">働くゾーン（Work）／</span><span class="ph">鍛えるゾーン（Train）／</span><span class="ph">回復するゾーン（Recover）を</span><wbr>色で<wbr>塗り分けました。<wbr>動線は環状で、<span class="ph">デスクから<wbr>シャワーまで30秒・</span><span class="ph">トレーニング<wbr>フロアまで15秒。</span>
+        </p>
       </div>
+      <div class="floor-wrap">
+        <div class="plan">
+          <p class="cap plan-title"><span>// Floor plan — 03F</span><span>Scale 1:200</span></p>
+          <div class="stage">
+            <svg class="plan-svg" viewBox="0 0 800 450" role="img" aria-label="ATELIER FIT 3階の平面図。左にWork、中央にTrain、右にRecoverの3ゾーン。手前にカフェ＆バーと共有のラウンジ、右下に受付と入口。">
+              <rect class="room" x="10" y="10" width="780" height="430" fill="#fff"/>
 
-      <div class="legend">
-        <article class="legend-item work">
-          <span class="sw" aria-hidden="true"></span>
-          <div>
-            <h4>Work<small>働く — DESK · POD · LOUNGE</small></h4>
-            <p>固定席・自由席・防音ポッド・会議室。木と自然光で構成された、長時間の集中に耐える静かな区画。</p>
-            <div class="area tabnum">AREA 280㎡ · 48 SEATS</div>
+              <g class="zone z-work">
+                <rect class="room" x="20" y="20" width="320" height="200" fill="var(--sand)"/>
+                <text class="t" x="180" y="58">WORK</text>
+                <text class="s" x="180" y="80">DESK · POD · LOUNGE</text>
+                <path class="d" d="M36 100h38v22h-38zm48 0h38v22h-38zm65 0h38v22h-38zM36 130h38v22h-38zm48 0h38v22h-38zM36 160h38v22h-38zm48 0h38v22h-38zM36 190h38v22h-38zm48 0h38v22h-38zM196 162h43v28h-43zm49 0h43v28h-43zm49 0h43v28h-43z"/>
+                <circle class="d" cx="212" cy="112" r="16"/><circle class="d" cx="249" cy="112" r="16"/><circle class="d" cx="286" cy="112" r="16"/><circle class="d" cx="323" cy="112" r="16"/>
+                <text class="s" x="267" y="147">POD ×4</text>
+                <text class="s" x="267" y="209">MEETING ×3</text>
+              </g>
+
+              <g class="zone z-train">
+                <rect class="room" x="340" y="20" width="280" height="280" fill="var(--moss)"/>
+                <text class="t" x="480" y="58">TRAIN</text>
+                <text class="s" x="480" y="80">GYM · STUDIO</text>
+                <path class="d" d="M358 100h40v16h-40zm46 0h40v16h-40zM358 122h40v16h-40zm46 0h40v16h-40zM358 146h86v62h-86zM542 100h62v108h-62zM542 136h62M542 172h62M358 222h246v64h-246z"/>
+                <circle class="d" cx="478" cy="119" r="14"/><circle class="d" cx="510" cy="119" r="14"/>
+                <text class="s" x="481" y="259">STUDIO · YOGA / HIIT</text>
+              </g>
+
+              <g class="zone z-recover">
+                <rect class="room" x="620" y="20" width="160" height="200" fill="var(--accent)"/>
+                <text class="t" x="700" y="58">RECOVER</text>
+                <text class="s" x="700" y="80">SAUNA · SHOWER</text>
+                <path class="d" d="M625 94h72v46h-72zM703 94h72v46h-72zM625 146h72v64h-72z"/>
+                <text class="s" x="661" y="122">SAUNA</text>
+                <text class="s" x="739" y="114">SHOWER</text><text class="s" x="739" y="132">×10</text>
+                <text class="s" x="661" y="175">LOCKER</text><text class="s" x="661" y="193">POWDER</text>
+              </g>
+
+              <rect class="room" x="20" y="230" width="320" height="70" fill="#ece3d3"/>
+              <text class="solo" x="180" y="263">CAFE &amp; BAR</text>
+              <text class="s" x="180" y="284">ESPRESSO · CRAFT BEER</text>
+
+              <rect class="room" x="20" y="310" width="600" height="120" fill="var(--bg-2)"/>
+              <text x="320" y="347">LOUNGE · LIBRARY</text>
+              <path class="d" d="M50 366h80v50h-80zM150 366h80v50h-80zM250 366h80v50h-80zM350 366h120v50h-120zM490 366h112v50h-112z"/>
+
+              <rect class="room" x="620" y="230" width="160" height="200" fill="var(--bg)"/>
+              <text class="fine" x="700" y="332">RECEPTION</text>
+              <text class="s" x="700" y="353">ENTRY · LIFT</text>
+              <g class="z-in"><path d="M664 420v-26" fill="none" stroke="currentColor" stroke-width="2"/><path d="M657 398l7-14 7 14z" fill="currentColor"/><text x="692" y="414">IN</text></g>
+              <g class="fine"><circle cx="746" cy="402" r="14" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M746 392l-4 12 4-4 4 4z" fill="currentColor"/><text class="s" x="746" y="383">N</text></g>
+
+              <path class="loop" d="M168 220V225H15V305H700V220M480 300V305"/>
+            </svg>
+            <i class="cell work"></i><i class="cell train"></i><i class="cell recover"></i><i class="door"></i>
+            <b class="tile"></b>
           </div>
-        </article>
-        <article class="legend-item train">
-          <span class="sw" aria-hidden="true"></span>
-          <div>
-            <h4>Train<small>鍛える — GYM · STUDIO</small></h4>
-            <p>フリーウェイト、有酸素マシン、スタジオ（ヨガ／HIIT）。デスクから 15 秒、思い立った瞬間に体を動かせる距離。</p>
-            <div class="area tabnum">AREA 220㎡ · 24 STATIONS</div>
+        </div>
+
+        <div class="legend" role="group" aria-label="ゾーンを選ぶと、平面図の駒がそこへ動きます">
+          <div class="legend-item work">
+            <input type="radio" name="zone" aria-label="Work 働く" checked>
+            <span class="sw"></span>
+            <div>
+              <h3>Work<small>働く — Desk · Pod · Lounge</small></h3>
+              <p>固定席・自由席・<wbr>防音ポッド・会議室。<wbr>木と自然光で<wbr>構成された、<wbr>長時間の集中に<wbr>耐える<wbr>静かな区画。</p>
+              <p class="cap">Area 280㎡ · <span class="nowrap">48 seats</span></p>
+            </div>
           </div>
-        </article>
-        <article class="legend-item recover">
-          <span class="sw" aria-hidden="true"></span>
-          <div>
-            <h4>Recover<small>休む — SAUNA · SHOWER</small></h4>
-            <p>シャワー 10 基、フィンランド式サウナ、パウダールーム。トレーニング後にそのまま商談に戻れる動線設計。</p>
-            <div class="area tabnum">AREA 80㎡ · 24h ACCESS</div>
+          <div class="legend-item train">
+            <input type="radio" name="zone" aria-label="Train 鍛える">
+            <span class="sw"></span>
+            <div>
+              <h3>Train<small>鍛える — Gym · Studio</small></h3>
+              <p>フリーウェイト、<wbr>有酸素マシン、<span class="ph">スタジオ（ヨガ／HIIT）。</span><wbr>デスクから15秒、<wbr>思い立った瞬間に<wbr>体を動かせる距離。</p>
+              <p class="cap">Area 220㎡ · <span class="nowrap">24 stations</span></p>
+            </div>
           </div>
-        </article>
+          <div class="legend-item recover">
+            <input type="radio" name="zone" aria-label="Recover 休む">
+            <span class="sw"></span>
+            <div>
+              <h3>Recover<small>休む — Sauna · Shower</small></h3>
+              <p>シャワー10基、<wbr>フィンランド式サウナ、<wbr>パウダールーム。<wbr>トレーニング後に<wbr>そのまま商談に<wbr>戻れる動線設計。</p>
+              <p class="cap">Area 80㎡ · <span class="nowrap">24h access</span></p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ── FACILITIES ─────────────────────────────────── -->
   <section class="block facilities" id="facilities" aria-labelledby="fac-h">
-    <div class="section-head">
-      <h2 id="fac-h">Six rooms,<br>one <em>rhythm.</em></h2>
-      <p class="jp">
-        6 つの設備が、1 日の中で<strong>緩やかに連続</strong>します。デスクから会議、会議からジム、ジムからシャワーへ。<br>動線が短いほど、続けやすい。
-      </p>
-    </div>
-    <div class="fac-grid">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="fac-h">Six rooms,<br>one <em>rhythm.</em></h2>
+        <p class="lead">
+          6つの設備が、<wbr>1日の中で<strong><wbr>緩やかに連続</strong>します。<wbr>デスクから会議、<wbr>会議からジム、<wbr>ジムから<wbr>シャワーへ。<br>動線が短いほど、<wbr>続けやすい。
+        </p>
+      </div>
+      <div class="fac-grid">
 
-      <article class="fac">
-        <div class="fac-img">
-          <span class="tag">01 / Work</span>
-          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80"
-               alt="木のデスクとモニターアームが並ぶ、自然光の差すコワーキングデスク。"
-               loading="lazy" width="800" height="1000">
-        </div>
-        <span class="fac-num">F-01</span>
-        <h3>Desk<small>固定席・自由席</small></h3>
-        <p>木天板＋モニターアーム付き。固定席は鍵付き袖机／自由席は予約不要。</p>
-      </article>
+        <article class="fac">
+          <div class="fac-img">
+            <picture>
+              <source media="(max-width:640px)" sizes="calc(100vw - 40px)"
+                      srcset="https://images.unsplash.com/photo-1706180484689-223b2822ec7d?auto=format&fit=crop&q=65&ar=4:3&w=480 480w, https://images.unsplash.com/photo-1706180484689-223b2822ec7d?auto=format&fit=crop&q=55&ar=4:3&w=720 720w, https://images.unsplash.com/photo-1706180484689-223b2822ec7d?auto=format&fit=crop&q=45&ar=4:3&w=960 960w">
+              <img src="https://images.unsplash.com/photo-1706180484689-223b2822ec7d?auto=format&fit=crop&q=55&ar=4:5&w=720" sizes="(max-width:1024px) 46vw, 358px"
+                   srcset="https://images.unsplash.com/photo-1706180484689-223b2822ec7d?auto=format&fit=crop&q=65&ar=4:5&w=480 480w, https://images.unsplash.com/photo-1706180484689-223b2822ec7d?auto=format&fit=crop&q=55&ar=4:5&w=720 720w, https://images.unsplash.com/photo-1706180484689-223b2822ec7d?auto=format&fit=crop&q=45&ar=4:5&w=960 960w"
+                   alt="観葉植物を植え込んだ木の長机。ノートパソコンと黒い椅子が並び、窓の光が差している。" width="800" height="1000" loading="lazy" decoding="async">
+            </picture>
+            <span class="cap">01 / Work</span>
+          </div>
+          <p class="cap">F-01</p>
+          <h3>Desk<small>固定席・自由席</small></h3>
+          <p>木天板＋<wbr>モニターアーム付き。<wbr>固定席は<wbr>鍵付き袖机&NoBreak;／<wbr>自由席は予約不要。</p>
+        </article>
 
-      <article class="fac">
-        <div class="fac-img">
-          <span class="tag">02 / Work</span>
-          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80"
-               alt="木材とガラスで囲まれた、1名用の防音ミーティングポッド。"
-               loading="lazy" width="800" height="1000">
-        </div>
-        <span class="fac-num">F-02</span>
-        <h3>Meeting Pod<small>防音ポッド／会議室</small></h3>
-        <p>1名用ポッド ×4・4名会議室 ×2・8名会議室 ×1。すべて予約制。</p>
-      </article>
+        <article class="fac">
+          <div class="fac-img">
+            <picture>
+              <source media="(max-width:640px)" sizes="calc(100vw - 40px)"
+                      srcset="https://images.unsplash.com/photo-1765371513492-264506c3ad09?auto=format&fit=crop&q=65&ar=4:3&w=480 480w, https://images.unsplash.com/photo-1765371513492-264506c3ad09?auto=format&fit=crop&q=55&ar=4:3&w=720 720w, https://images.unsplash.com/photo-1765371513492-264506c3ad09?auto=format&fit=crop&q=45&ar=4:3&w=960 960w">
+              <img src="https://images.unsplash.com/photo-1765371513492-264506c3ad09?auto=format&fit=crop&q=55&ar=4:5&w=720" sizes="(max-width:1024px) 46vw, 358px"
+                   srcset="https://images.unsplash.com/photo-1765371513492-264506c3ad09?auto=format&fit=crop&q=65&ar=4:5&w=480 480w, https://images.unsplash.com/photo-1765371513492-264506c3ad09?auto=format&fit=crop&q=55&ar=4:5&w=720 720w, https://images.unsplash.com/photo-1765371513492-264506c3ad09?auto=format&fit=crop&q=45&ar=4:5&w=960 960w"
+                   alt="木枠のガラスで仕切った小さな会議室。丸テーブルの向こうに、モニターの並ぶデスクが見える。" width="800" height="1000" loading="lazy" decoding="async">
+            </picture>
+            <span class="cap">02 / Work</span>
+          </div>
+          <p class="cap">F-02</p>
+          <h3>Meeting Pod<small>防音ポッド／会議室</small></h3>
+          <p>1名用ポッド&NoBreak;×4・<wbr>4名会議室&NoBreak;×2・<wbr>8名会議室&NoBreak;×1。<wbr>すべて予約制。</p>
+        </article>
 
-      <article class="fac">
-        <div class="fac-img">
-          <span class="tag">03 / Train</span>
-          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80"
-               alt="コンクリート床のジムフロア。ダンベルラックとパワーラックが並ぶ。"
-               loading="lazy" width="800" height="1000">
-        </div>
-        <span class="fac-num">F-03</span>
-        <h3>Gym Floor<small>ウェイト・有酸素</small></h3>
-        <p>フリーウェイト・ラック 4 基・トレッドミル・バイク。深夜帯も同等の設備で。</p>
-      </article>
+        <article class="fac">
+          <div class="fac-img">
+            <picture>
+              <source media="(max-width:640px)" sizes="calc(100vw - 40px)"
+                      srcset="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=65&ar=4:3&w=480 480w, https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=55&ar=4:3&w=720 720w, https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=45&ar=4:3&w=960 960w">
+              <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=55&ar=4:5&w=720" sizes="(max-width:1024px) 46vw, 358px"
+                   srcset="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=65&ar=4:5&w=480 480w, https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=55&ar=4:5&w=720 720w, https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=45&ar=4:5&w=960 960w"
+                   alt="コンクリート床のジムフロア。ダンベルラックとパワーラックが並ぶ。" width="800" height="1000" loading="lazy" decoding="async">
+            </picture>
+            <span class="cap">03 / Train</span>
+          </div>
+          <p class="cap">F-03</p>
+          <h3>Gym Floor<small>ウェイト・有酸素</small></h3>
+          <p>フリーウェイト・<wbr>ラック4基・<wbr>トレッドミル・<wbr>バイク。<wbr>深夜帯も<wbr>同等の設備で。</p>
+        </article>
 
-      <article class="fac">
-        <div class="fac-img">
-          <span class="tag">04 / Train</span>
-          <img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?auto=format&fit=crop&w=900&q=80"
-               alt="広い木の床と鏡張りの壁を持つ、ヨガ・HIIT用のスタジオ空間。"
-               loading="lazy" width="800" height="1000">
-        </div>
-        <span class="fac-num">F-04</span>
-        <h3>Studio<small>ヨガ／HIIT</small></h3>
-        <p>朝・夕に少人数クラス。会員はアプリから事前予約、当日キャンセル無料。</p>
-      </article>
+        <article class="fac">
+          <div class="fac-img">
+            <picture>
+              <source media="(max-width:640px)" sizes="calc(100vw - 40px)"
+                      srcset="https://images.unsplash.com/photo-1761971975962-9cc397e2ba2a?auto=format&fit=crop&q=65&ar=4:3&w=480 480w, https://images.unsplash.com/photo-1761971975962-9cc397e2ba2a?auto=format&fit=crop&q=55&ar=4:3&w=720 720w, https://images.unsplash.com/photo-1761971975962-9cc397e2ba2a?auto=format&fit=crop&q=45&ar=4:3&w=960 960w">
+              <img src="https://images.unsplash.com/photo-1761971975962-9cc397e2ba2a?auto=format&fit=crop&q=55&ar=4:5&crop=focalpoint&fp-x=.5&fp-y=.72&fp-z=1.3&w=720" sizes="(max-width:1024px) 46vw, 358px"
+                   srcset="https://images.unsplash.com/photo-1761971975962-9cc397e2ba2a?auto=format&fit=crop&q=65&ar=4:5&crop=focalpoint&fp-x=.5&fp-y=.72&fp-z=1.3&w=480 480w, https://images.unsplash.com/photo-1761971975962-9cc397e2ba2a?auto=format&fit=crop&q=55&ar=4:5&crop=focalpoint&fp-x=.5&fp-y=.72&fp-z=1.3&w=720 720w, https://images.unsplash.com/photo-1761971975962-9cc397e2ba2a?auto=format&fit=crop&q=45&ar=4:5&crop=focalpoint&fp-x=.5&fp-y=.72&fp-z=1.3&w=960 960w"
+                   alt="コンクリートの床にマットが並ぶスタジオ。奥の壁いっぱいに鏡、両脇に木の棚。" width="800" height="1000" loading="lazy" decoding="async">
+            </picture>
+            <span class="cap">04 / Train</span>
+          </div>
+          <p class="cap">F-04</p>
+          <h3>Studio<small>ヨガ／HIIT</small></h3>
+          <p>朝・夕に<wbr>少人数クラス。<wbr>会員はアプリから<wbr>事前予約、<wbr>当日キャンセル無料。</p>
+        </article>
 
-      <article class="fac">
-        <div class="fac-img">
-          <span class="tag">05 / Recover</span>
-          <img src="https://images.unsplash.com/photo-1583416750470-965b2707b355?auto=format&fit=crop&w=900&q=80"
-               alt="自然光の差し込むロッカールームとシャワー室。"
-               loading="lazy" width="800" height="1000">
-        </div>
-        <span class="fac-num">F-05</span>
-        <h3>Shower &amp; Locker<small>シャワー／ロッカー</small></h3>
-        <p>個室シャワー 10 基、24 時間使用可。タオル・アメニティは会員無料。</p>
-      </article>
+        <article class="fac">
+          <div class="fac-img">
+            <picture>
+              <source media="(max-width:640px)" sizes="calc(100vw - 40px)"
+                      srcset="https://images.unsplash.com/photo-1757787737175-cd3eb263a264?auto=format&fit=crop&q=65&ar=4:3&crop=focalpoint&fp-x=.5&fp-y=.32&w=480 480w, https://images.unsplash.com/photo-1757787737175-cd3eb263a264?auto=format&fit=crop&q=55&ar=4:3&crop=focalpoint&fp-x=.5&fp-y=.32&w=720 720w, https://images.unsplash.com/photo-1757787737175-cd3eb263a264?auto=format&fit=crop&q=45&ar=4:3&crop=focalpoint&fp-x=.5&fp-y=.32&w=960 960w">
+              <img src="https://images.unsplash.com/photo-1757787737175-cd3eb263a264?auto=format&fit=crop&q=55&ar=4:5&w=720" sizes="(max-width:1024px) 46vw, 358px"
+                   srcset="https://images.unsplash.com/photo-1757787737175-cd3eb263a264?auto=format&fit=crop&q=65&ar=4:5&w=480 480w, https://images.unsplash.com/photo-1757787737175-cd3eb263a264?auto=format&fit=crop&q=55&ar=4:5&w=720 720w, https://images.unsplash.com/photo-1757787737175-cd3eb263a264?auto=format&fit=crop&q=45&ar=4:5&w=960 960w"
+                   alt="石目の壁の個室シャワー。黒いハンドルとシャワーヘッドがまっすぐ並ぶ。" width="800" height="1000" loading="lazy" decoding="async">
+            </picture>
+            <span class="cap">05 / Recover</span>
+          </div>
+          <p class="cap">F-05</p>
+          <h3>Shower &amp; Locker<small>シャワー／ロッカー</small></h3>
+          <p>個室シャワー10基、<wbr>24時間使用可。<span class="ph">タオル・アメニティは</span><wbr>会員無料。</p>
+        </article>
 
-      <article class="fac">
-        <div class="fac-img">
-          <span class="tag">06 / Lounge</span>
-          <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=900&q=80"
-               alt="木のカウンターと観葉植物に囲まれた、自然光のエスプレッソバー。"
-               loading="lazy" width="800" height="1000">
-        </div>
-        <span class="fac-num">F-06</span>
-        <h3>Cafe &amp; Bar<small>エスプレッソ／クラフトビール</small></h3>
-        <p>バリスタ常駐。8:00 から朝はドリップ、17:00 からは小さなバーとして開きます。</p>
-      </article>
+        <article class="fac">
+          <div class="fac-img">
+            <picture>
+              <source media="(max-width:640px)" sizes="calc(100vw - 40px)"
+                      srcset="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&q=65&ar=4:3&w=480 480w, https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&q=55&ar=4:3&w=720 720w, https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&q=45&ar=4:3&w=960 960w">
+              <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&q=55&ar=4:5&w=720" sizes="(max-width:1024px) 46vw, 358px"
+                   srcset="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&q=65&ar=4:5&w=480 480w, https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&q=55&ar=4:5&w=720 720w, https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&q=45&ar=4:5&w=960 960w"
+                   alt="白いれんがの壁と木の棚、裸電球が並ぶエスプレッソバー。カウンターの奥でバリスタが手を動かしている。" width="800" height="1000" loading="lazy" decoding="async">
+            </picture>
+            <span class="cap">06 / Lounge</span>
+          </div>
+          <p class="cap">F-06</p>
+          <h3>Cafe &amp; Bar<small>エスプレッソ／クラフトビール</small></h3>
+          <p>バリスタ常駐。<wbr>朝は8:00から<wbr>ドリップ、<wbr>17:00からは<wbr>小さなバーとして<wbr>開きます。</p>
+        </article>
 
+      </div>
     </div>
   </section>
 
   <!-- ── A DAY (timeline) ───────────────────────────── -->
   <section class="block day" id="day" aria-labelledby="day-h">
-    <div class="day-wrap">
-      <div class="day-intro">
+    <div class="wrap day-wrap">
+      <div>
         <h2 id="day-h">A day,<br>in <em>one place.</em></h2>
-        <p class="jp">
-          通勤の途中で寄るジムでも、終業後に行くカフェでもありません。<strong>1 日の予定を、1 フロアの中で組み立てる</strong>ための拠点。<br>
-          下のタイムラインは、フレックス会員の <span class="tabnum">8:00 → 21:00</span> の使い方の一例です。
+        <p class="lead">
+          通勤の途中で<wbr>寄るジムでも、<wbr>終業後に行く<wbr>カフェでもありません。<strong class="ph">1日の予定を、<wbr>1フロアの中で<wbr>組み立てる</strong>ための<wbr>拠点。<br>
+          フレックス会員の、<wbr><span class="mono nowrap">8:00 → 21:00</span>の<wbr>使い方の一例です。
         </p>
         <div class="note">
-          24h ACCESS · MEMBERS ONLY<br>
-          <b>24 時間入館可</b>。入会は<b>面談制</b>。受付は <span class="tabnum">10:00–19:00</span>。
+          <p class="cap">24h access · Members only</p>
+          <p><b>24時間入館可</b>。<wbr>入会は<b>面談制</b>。<wbr>受付は<span class="mono">10:00–19:00</span>。</p>
         </div>
       </div>
 
       <ol class="timeline">
         <li class="tl-row train">
-          <span class="tl-time">08:00</span>
+          <span class="mono tl-time">08:00</span>
           <div class="tl-body">
-            <h4>Morning lift</h4>
-            <p>出社前にジムフロアで 30 分の上半身ウェイト。混雑前の静かな時間帯。</p>
+            <h3>Morning lift</h3>
+            <p>出社前に<wbr>ジムフロアで<wbr>30分の<wbr>上半身ウェイト。<wbr>混雑前の<wbr>静かな時間帯。</p>
           </div>
-          <span class="tl-zone">Train</span>
+          <span class="cap">Train</span>
         </li>
         <li class="tl-row recover">
-          <span class="tl-time">08:45</span>
+          <span class="mono tl-time">08:45</span>
           <div class="tl-body">
-            <h4>Shower &amp; espresso</h4>
-            <p>シャワー後、カフェでエスプレッソ 1 杯。デスクに戻る前のクールダウン。</p>
+            <h3>Shower &amp; espresso</h3>
+            <p>シャワー後、<wbr>カフェで<wbr>エスプレッソ1杯。<wbr>デスクに戻る前の<wbr>クールダウン。</p>
           </div>
-          <span class="tl-zone">Recover</span>
+          <span class="cap">Recover</span>
         </li>
         <li class="tl-row work">
-          <span class="tl-time">10:00</span>
+          <span class="mono tl-time">10:00</span>
           <div class="tl-body">
-            <h4>Client call (Pod-1)</h4>
-            <p>防音ポッドで 60 分のオンライン商談。Wi-Fi 1Gbps、有線も並走。</p>
+            <h3>Client call (Pod-1)</h3>
+            <p>防音ポッドで<wbr>60分の<wbr>オンライン商談。<wbr>Wi-Fi 1Gbps、<wbr>有線も並走。</p>
           </div>
-          <span class="tl-zone">Work</span>
+          <span class="cap">Work</span>
         </li>
         <li class="tl-row train">
-          <span class="tl-time">13:00</span>
+          <span class="mono tl-time">13:00</span>
           <div class="tl-body">
-            <h4>Lunch run</h4>
-            <p>外周 5km をトレッドミルで。昼食はカフェのデリプレートをデスクへ。</p>
+            <h3>Lunch run</h3>
+            <p>5kmを<wbr>トレッドミルで。<wbr>昼食は<wbr>カフェの<wbr>デリプレートを<wbr>デスクへ。</p>
           </div>
-          <span class="tl-zone">Train</span>
+          <span class="cap">Train</span>
         </li>
         <li class="tl-row work">
-          <span class="tl-time">16:00</span>
+          <span class="mono tl-time">16:00</span>
           <div class="tl-body">
-            <h4>Deep work</h4>
-            <p>固定席で 3 時間集中。窓向きの席は西日が入る前に陽が落ちて理想的。</p>
+            <h3>Deep work</h3>
+            <p>自由席で<wbr>3時間集中。<wbr>窓向きの席は<wbr>西日が入る前に<wbr>陽が落ちて<wbr>理想的。</p>
           </div>
-          <span class="tl-zone">Work</span>
+          <span class="cap">Work</span>
         </li>
         <li class="tl-row recover">
-          <span class="tl-time">19:00</span>
+          <span class="mono tl-time">19:00</span>
           <div class="tl-body">
-            <h4>Sauna &amp; beer</h4>
-            <p>フィンランド式サウナ 2 セット、クラフトビール 1 杯で 1 日を畳む。</p>
+            <h3>Sauna &amp; beer</h3>
+            <p>フィンランド式<wbr>サウナ2セット、<wbr>クラフトビール1杯で<wbr>1日を畳む。</p>
           </div>
-          <span class="tl-zone">Recover</span>
+          <span class="cap">Recover</span>
         </li>
         <li class="tl-row work">
-          <span class="tl-time">21:00</span>
+          <span class="mono tl-time">21:00</span>
           <div class="tl-body">
-            <h4>Quiet hour</h4>
-            <p>ラウンジで読書、または翌日の段取りを 30 分だけ。退館は自由、再入館も自由。</p>
+            <h3>Quiet hour</h3>
+            <p>ラウンジで読書、<wbr>または<wbr>翌日の段取りを<wbr>30分だけ。<wbr>退館は自由、<wbr>再入館も自由。</p>
           </div>
-          <span class="tl-zone">Lounge</span>
+          <span class="cap">Lounge</span>
         </li>
       </ol>
     </div>
@@ -1358,80 +820,79 @@
 
   <!-- ── PLANS ──────────────────────────────────────── -->
   <section class="block plans" id="plans" aria-labelledby="plans-h">
-    <div class="section-head">
-      <h2 id="plans-h">Three ways<br>to <em>belong.</em></h2>
-      <p class="jp">
-        ドロップインから常駐まで、3 段階。<strong>Flex</strong> がもっとも多くの会員が選ぶ標準プランです。<br>料金はすべて税込。入会金 22,000 円（紹介・面談で 50%OFF）。
-      </p>
-    </div>
-    <div class="plans-grid">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="plans-h">Three ways<br>to <em>belong.</em></h2>
+        <p class="lead">
+          ドロップインから<wbr>常駐まで、<wbr>3段階。<br><strong>Flex</strong>は、<wbr>もっとも多くの会員が<wbr>選ぶ標準プランです。<br>料金はすべて税込。<wbr>入会金22,000円<span class="ph">（ご紹介で<wbr>50%OFF）。</span>
+        </p>
+      </div>
+      <div class="plans-grid">
 
-      <article class="plan-card">
-        <div class="pc-name nowrap">Drop-in</div>
-        <div class="pc-tag-line">1 日だけ、出張・体験で。</div>
-        <div class="pc-price nowrap"><span class="yen">¥</span>5,800<small>/ day</small></div>
-        <ul>
-          <li>1 日 8:00–22:00 のフロア利用</li>
-          <li>Wi-Fi・電源・シャワー・カフェ込み</li>
-          <li>ジムフロア・スタジオも利用可</li>
-          <li>会議室は別途 / 1,500円・h</li>
-        </ul>
-        <a class="pc-cta" href="#access">Book Drop-in</a>
-      </article>
+        <article class="plan-card">
+          <h3>Drop-in<small>1日だけ、出張・体験で。</small></h3>
+          <p class="pc-price"><span class="yen">¥</span>5,800<small>/ day</small></p>
+          <ul>
+            <li>1日（8:00–22:00）の<wbr>フロア利用</li>
+            <li>Wi-Fi・電源・<wbr>シャワー・カフェ込み</li>
+            <li>ジムフロア・<wbr>スタジオも利用可</li>
+            <li>会議室は別途、<wbr>1時間1,500円</li>
+          </ul>
+          <a class="btn s" href="#access">Book Drop-in</a>
+        </article>
 
-      <article class="plan-card featured" aria-label="Flex プラン（推奨）">
-        <span class="pc-flag">Most Chosen</span>
-        <div class="pc-name nowrap">Flex</div>
-        <div class="pc-tag-line">週 3–5 日、自由席で。</div>
-        <div class="pc-price nowrap"><span class="yen">¥</span>38,000<small>/ month</small></div>
-        <ul>
-          <li>平日・週末ともに 24 時間アクセス</li>
-          <li>自由席＋ジムフロア＋スタジオ無制限</li>
-          <li>会議室クレジット 6h / 月 付帯</li>
-          <li>ゲストパス 月 2 回付き</li>
-        </ul>
-        <a class="pc-cta" href="#access">Book a Tour</a>
-      </article>
+        <article class="plan-card featured">
+          <p class="cap pc-flag">Most Chosen</p>
+          <h3>Flex<small>週3–5日、自由席で。</small></h3>
+          <p class="pc-price"><span class="yen">¥</span>38,000<small>/ month</small></p>
+          <ul>
+            <li>平日・週末ともに<wbr>24時間アクセス</li>
+            <li>自由席＋ジムフロア＋<wbr>スタジオ無制限</li>
+            <li>会議室クレジット、<wbr>月6時間つき</li>
+            <li>ゲストパス、<wbr>月2回つき</li>
+          </ul>
+          <a class="btn s fill" href="#access">Book a Tour</a>
+        </article>
 
-      <article class="plan-card">
-        <div class="pc-name nowrap">Resident</div>
-        <div class="pc-tag-line">固定席で、本拠地として。</div>
-        <div class="pc-price nowrap"><span class="yen">¥</span>78,000<small>/ month</small></div>
-        <ul>
-          <li>専用固定席・鍵付き袖机</li>
-          <li>24h アクセス・全設備使い放題</li>
-          <li>住所貸し／郵便受取／法人登記対応</li>
-          <li>会議室クレジット 16h / 月</li>
-        </ul>
-        <a class="pc-cta" href="#access">Apply Resident</a>
-      </article>
+        <article class="plan-card">
+          <h3>Resident<small>固定席で、本拠地として。</small></h3>
+          <p class="pc-price"><span class="yen">¥</span>78,000<small>/ month</small></p>
+          <ul>
+            <li>専用固定席・<wbr>鍵付き袖机</li>
+            <li>24時間アクセス・<wbr>全設備使い放題</li>
+            <li>住所貸し／<wbr>郵便受取／<wbr>法人登記対応</li>
+            <li>会議室クレジット、<wbr>月16時間つき</li>
+          </ul>
+          <a class="btn s" href="#access">Apply Resident</a>
+        </article>
+      </div>
     </div>
   </section>
 
   <!-- ── ACCESS ─────────────────────────────────────── -->
-  <section class="access" id="access" aria-labelledby="access-h">
-    <div class="access-wrap">
+  <section class="block access" id="access" aria-labelledby="access-h">
+    <div class="wrap access-wrap">
       <div>
         <h2 id="access-h">Come see<br>the <em>floor.</em></h2>
         <p class="lead">
-          <b>ATELIER FIT</b> は会員制のフレキシブル拠点です。<br>
-          まずはフロアを 30 分の見学で歩いてみてください。デスク、ジム、シャワー、サウナ、ラウンジ。1 日の動線を実際にたどると、紙面の情報よりずっと早く理解できます。
+          <b>ATELIER&nbsp;FIT</b>は<wbr>会員制の<wbr>フレキシブル拠点です。<br>
+          まずはフロアを<wbr>30分の見学で<wbr>歩いてみてください。<wbr>デスク、ジム、<wbr>シャワー、サウナ、<wbr>ラウンジ。<wbr>1日の動線を<wbr>実際にたどると、<wbr>紙面の情報より<wbr>ずっと早く<wbr>理解できます。
         </p>
-        <div class="members">
-          <b>24h ACCESS / MEMBERS ONLY</b> ──<br>
-          入館は会員のみ 24 時間可能。新規入会はスタッフとの<b>面談制</b>で、目的・働き方を 20 分ほどお聞きします。空気感を保つための私たちなりの線引きです。
-        </div>
-        <div class="access-cta">
-          <a class="btn-primary" href="mailto:hello@atelierfit.example">Book a Tour</a>
-          <a class="btn-ghost" href="tel:+810000000000" style="color:var(--bg);border-color:var(--bg)">+81&nbsp;03-xxxx-xxxx</a>
+        <p class="members">
+          <b>24h ACCESS / MEMBERS ONLY</b><br>
+          24時間の入館は<wbr>会員のみ。<wbr>予約した<wbr>Drop-inの方は<wbr>8:00〜22:00に<wbr>ご利用いただけます。<wbr>新規入会は<wbr>スタッフとの<b><wbr>面談制</b>で、<wbr>目的・働き方を<wbr>20分ほど<wbr>お聞きします。<wbr>空気感を保つための<wbr>私たちなりの<wbr>線引きです。
+        </p>
+        <div class="btns">
+          <a class="btn fill go" href="mailto:hello@atelierfit.example">Book a Tour</a>
+          <a class="btn" href="tel:+81300000000">03-0000-0000</a>
         </div>
       </div>
       <dl>
-        <dt>Address</dt><dd>東京都世田谷区三軒茶屋 1-2-3 / 2–4F<span class="jp">東急田園都市線・世田谷線 三軒茶屋駅 徒歩 3 分</span></dd>
-        <dt>Hours</dt><dd><span class="tabnum">24h</span> · Members<span class="jp">受付・見学 / <span class="tabnum">10:00–19:00</span>（年中無休）</span></dd>
-        <dt>Floor</dt><dd><span class="tabnum">580㎡</span> / 1 floor<span class="jp">Work 280㎡・Train 220㎡・Recover 80㎡</span></dd>
-        <dt>Capacity</dt><dd><span class="tabnum">120</span> members<span class="jp">受け入れ上限を低めに設定。空気感と席の余白を保つため。</span></dd>
-        <dt>Contact</dt><dd>hello@atelierfit.example<span class="jp">面談予約・取材・パーソナル相談すべてこちらへ</span></dd>
+        <dt class="cap">Address</dt><dd>東京都世田谷区<wbr>三軒茶屋1-2-3／<wbr>3F<small>東急田園都市線・<wbr>世田谷線<wbr>「三軒茶屋駅」<wbr>徒歩3分</small></dd>
+        <dt class="cap">Hours</dt><dd>24h · Members<small>受付・見学<wbr>（<span class="mono">10:00–19:00</span>／<wbr>年中無休）</small></dd>
+        <dt class="cap">Floor</dt><dd>580㎡ / 1 floor<small>Work 280㎡・<wbr>Train 220㎡・<wbr>Recover 80㎡</small></dd>
+        <dt class="cap">Capacity</dt><dd>120 members<small>受け入れ上限を<wbr>低めに設定。<span class="ph">空気感と<wbr>席の余白を<wbr>保つため。</span></small></dd>
+        <dt class="cap">Contact</dt><dd>hello@atelierfit.example<small>面談予約・取材・<wbr>パーソナル相談、<wbr>すべてこちらへ</small></dd>
       </dl>
     </div>
   </section>
@@ -1439,23 +900,90 @@
 </main>
 
 <footer class="foot">
-  <span class="fbrand nowrap">ATELIER&nbsp;FIT</span>
-  <span class="fnote">© 2026 ATELIER FIT · Tokyo</span>
-  <span class="fnote">Fictitious / For design study</span>
+  <div class="wrap">
+    <b>ATELIER FIT</b>
+    <span class="cap">© 2026 ATELIER FIT · Tokyo</span>
+    <span class="cap">Fictitious / For design study</span>
+  </div>
 </footer>
 
 <script>
-  // Header transparent → solid on scroll
-  (function(){
-    const mast = document.getElementById('mast');
-    if(!mast) return;
-    const onScroll = () => {
-      if(window.scrollY > 24){ mast.classList.add('scrolled'); }
-      else { mast.classList.remove('scrolled'); }
+  // 頭の帯：流し始めたら地を敷く
+  const mast = document.getElementById('mast');
+  const onScroll = () => mast.classList.toggle('scrolled', scrollY > 24);
+  onScroll();
+  addEventListener('scroll', onScroll, { passive: true });
+
+  // メニュー：行き先を選んだら閉じる。開いたまま広い画面になったときも閉じる
+  const menu = document.getElementById('site-menu');
+  const closeMenu = () => menu.matches(':popover-open') && menu.hidePopover();
+  menu.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
+  matchMedia('(min-width:960px)').addEventListener('change', closeMenu);
+
+  // 平面図の駒：離すと、いちばん近いゾーンの枠にはまって止まる（手本：UI Moments の Snap Grid）
+  {
+    const stage = document.querySelector('.stage'), tile = stage.querySelector('.tile');
+    const cells = [...stage.querySelectorAll('.cell')], zones = [...document.querySelectorAll('[name=zone]')];
+    // 位置は Work の枠からのずれ（px）で持つ
+    const at = el => [el.offsetLeft - cells[0].offsetLeft, el.offsetTop - cells[0].offsetTop];
+    const put = ([x, y]) => { tile.style.translate = `${x}px ${y}px`; };
+    const settle = () => put(at(cells[zones.findIndex(z => z.checked)]));
+    // 点にいちばん近いゾーンを選ぶ
+    const pick = (x, y) => {
+      const far = cells.map(c => { const [cx, cy] = at(c); return Math.hypot(cx - x, cy - y); });
+      zones[far.indexOf(Math.min(...far))].checked = true;
     };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive:true });
-  })();
+    zones.forEach(z => z.addEventListener('change', settle));
+    addEventListener('resize', settle);
+
+    // 図のどこを押しても、近いゾーンへ動く
+    stage.addEventListener('click', e => {
+      if (e.target === tile) return;
+      const r = cells[0].getBoundingClientRect();
+      pick(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2);
+      settle();
+    });
+
+    // つまんで動かす。図の外へは重くなり、払うように離すと先のゾーンへ届く
+    let grab;
+    const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+    const rubber = (v, min, max) => { const c = clamp(v, min, max); return c + (v - c) * .2; };
+    tile.addEventListener('pointerdown', e => {
+      if (e.button || !e.isPrimary) return;
+      e.preventDefault();
+      const [x = 0, y = 0] = getComputedStyle(tile).translate.split(' ').map(v => parseFloat(v) || 0);
+      grab = { dx: e.clientX - x, dy: e.clientY - y, x, y, vx: 0, vy: 0, t: e.timeStamp };
+      tile.setPointerCapture(e.pointerId);
+      stage.classList.add('dragging');
+      put([x, y]);
+    });
+    tile.addEventListener('pointermove', e => {
+      if (!grab) return;
+      const { offsetLeft: ox, offsetTop: oy, offsetWidth: size } = cells[0];
+      const x = rubber(e.clientX - grab.dx, -ox, stage.clientWidth - size - ox);
+      const y = rubber(e.clientY - grab.dy, -oy, stage.clientHeight - size - oy);
+      const ms = Math.max(1, e.timeStamp - grab.t);
+      Object.assign(grab, { vx: (x - grab.x) / ms, vy: (y - grab.y) / ms, x, y, t: e.timeStamp });
+      put([x, y]);
+      pick(x, y);
+    });
+    const drop = e => {
+      if (!grab) return;
+      const { x, y, vx, vy, t } = grab, max = stage.clientWidth / 5, ms = e.timeStamp - t < 80 ? 80 : 0;
+      grab = null;
+      stage.classList.remove('dragging');
+      pick(x + clamp(vx * ms, -max, max), y + clamp(vy * ms, -max, max));
+      settle();
+    };
+    tile.addEventListener('pointerup', drop);
+    tile.addEventListener('pointercancel', drop);
+
+    // 図が見えたら、入口から Work の席へ着く
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+      put(at(stage.querySelector('.door')));
+      new IntersectionObserver((seen, io) => { if (seen[0].isIntersecting) { io.disconnect(); settle(); } }, { threshold: .6 }).observe(stage);
+    }
+  }
 </script>
 
 </body>

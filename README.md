@@ -36,11 +36,11 @@
 
 | 項目 | 採用 |
 |------|------|
-| 配色 | サンドベージュ `#f4efe6` + コンクリグレー + 苔グリーン `#4f6b4a` + 墨黒 `#1a1a1a` + テラコッタ `#c4533a` |
-| 書体 | Inter Tight（見出し）/ Inter（本文）/ Noto Sans JP（和文）/ JetBrains Mono（時刻）|
-| 中核 | SVG フロアマップ（Work / Train / Recover の 3 ゾーン）+ 1 日タイムライン |
+| 配色 | サンドベージュ `#f4efe6` + コンクリグレー `#c8c2b6` + 苔グリーン `#4f6b4a` + 墨黒 `#1a1a1a` + テラコッタ `#c4533a`。テラコッタは塗りと印だけに使い、文字は明るい地で `#a8442e`・墨の地で `#d9654b` |
+| 書体 | Inter Tight（見出し・ボタン）/ Inter（欧文の本文）/ Noto Sans JP（和文）/ JetBrains Mono（時刻・番号・札）|
+| 中核 | SVG フロアマップ（Work / Train / Recover の 3 ゾーン。店の印の駒が枠にはまる）+ 1 日タイムライン |
 | CTA | "Book a Tour" 固定（"Join Now" は使わない・会員制） |
-| ブレイクポイント | 1024px（2 カラム → 1 カラム）/ 780px（補助）/ 640px（タイムライン圧縮）|
+| ブレイクポイント | 1200px（図と札の下端をそろえる）/ 1025px（2 カラム）/ 960px（メニューを帯に並べる）/ 641px（写真を 2 列・縦長に）|
 
 ---
 
@@ -49,10 +49,10 @@
 - 本文は font-weight 400 以上（Light は飾り見出しのみ／モバイルは 400 昇格）
 - 時刻 `08:00` 等は `tabular-nums` + `JetBrains Mono`
 - 「ATELIER FIT」「Work × Train × Repeat.」「価格」「CTA」は `white-space: nowrap`
-- 見出し `text-wrap: balance` / 本文 `text-wrap: pretty`
+- 見出し `text-wrap: balance` / 本文 `text-wrap: pretty`。和文は文節に `<wbr>` を置いて `word-break: keep-all`
 - `focus-visible` はテラコッタの outline
 - `prefers-reduced-motion` でアニメーション抑制
-- 全画像 Unsplash 外部 URL + `loading="lazy"` + 意味のある alt
+- 全画像 Unsplash 外部 URL + 写っているものを書いた alt。最初の 1 枚だけ `fetchpriority="high"`、ほかは `loading="lazy"`
 - 「24h アクセス + 会員面談制」を矛盾なく説明する文言を明記
 
 ---
